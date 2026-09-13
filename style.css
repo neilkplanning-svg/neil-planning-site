@@ -12803,3 +12803,288 @@ footer .legal-disclaimer summary::before,
 @media (max-width: 640px) {
     .link-legend { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
+
+/* ============================================================
+   v6.27 — Mobile fixes for the "recommended" pages
+   recommended-insurance.html / recommended-invest.html carry
+   their own <style> block with no mobile rules at all, and it is
+   loaded *after* style.css — hence the !important here.
+   ============================================================ */
+
+/* ---- Cross-link banner ----
+   A flex row with `white-space: nowrap; flex-shrink: 0` on the
+   button: on a phone the button kept its full width, the icon kept
+   its own, and the text column was squeezed to about 60px — one
+   word per line — while the button itself bled off the screen. */
+@media (max-width: 768px) {
+    .cross-link {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        text-align: center;
+        gap: 14px !important;
+        padding: 22px 18px !important;
+    }
+    .cross-link i.section-icon { align-self: center; }
+    .cross-link .cross-link-text h4 { font-size: 1.15em; }
+    .cross-link .cta-button {
+        margin-right: 0 !important;
+        width: 100%;
+        justify-content: center;
+        white-space: normal !important;
+    }
+}
+
+/* ---- Agent cards ----
+   minmax(340px, 1fr) is wider than a 375px viewport minus padding,
+   so every card overflowed the page. */
+@media (max-width: 768px) {
+    .agents-grid,
+    .gemel-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+    .agent-card { padding: 22px 18px !important; }
+    .agent-header { gap: 12px !important; }
+    .agent-avatar { width: 60px !important; height: 60px !important; font-size: 23px !important; }
+    /* the phone number needs ~135px; at 2-up in a 260px card it wrapped
+       mid-number, so give each button its own full-width row */
+    .agent-contact { gap: 8px !important; }
+    .agent-contact a {
+        flex: 1 1 100%;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 12px 16px !important;
+    }
+}
+
+/* The "מומלץ" ribbon was pinned to the left on a right-to-left page */
+.agent-card.featured::before {
+    left: auto !important;
+    right: 20px !important;
+}
+
+/* ---- Broker comparison table ----
+   The table declared `overflow: hidden` (to clip its own rounded
+   corners) and the global mobile rules add `table { display: block }`
+   plus `* { max-width: 100% }`. Together they made a 650px table
+   report a 300px scrollWidth: four of the seven columns were simply
+   unreachable, with no scrollbar and no hint they existed.
+   Scrolling belongs to the wrapper; the table stays a table. */
+.table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    max-width: 100%;
+}
+.table-wrapper .broker-comparison,
+.table-wrapper table {
+    display: table !important;
+    overflow: visible !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+}
+.table-wrapper table * { max-width: none !important; }
+
+@media (max-width: 900px) {
+    .table-wrapper { margin: 0 !important; padding: 0 !important; }
+    .table-wrapper .broker-comparison { min-width: 640px !important; }
+    /* keep the broker name readable while the rest scrolls */
+    .broker-comparison .broker-name { min-width: 108px; }
+    .broker-comparison .notes-cell { min-width: 150px; }
+}
+
+/* Swipe affordance — only shown while the table can actually scroll */
+.table-scroll-hint {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-text);
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 999px;
+    padding: 8px 14px;
+}
+@media (max-width: 900px) {
+    .table-scroll-hint { display: flex; }
+}
+@keyframes hintNudge {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(-5px); }
+}
+.table-scroll-hint i { animation: hintNudge 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .table-scroll-hint i { animation: none; }
+}
+
+/* ---- Floating controls ----
+   .whatsapp-float had BOTH `left: 16px` and `right: 20px` set, so in
+   RTL the right won and it landed on top of the accessibility button,
+   while the scroll-to-top button sat alone on the left, over content.
+   One column per side, explicitly. */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        right: auto !important;
+        left: 16px !important;
+        bottom: 16px !important;
+    }
+    .scroll-top-btn {
+        right: auto !important;
+        left: 16px !important;
+        bottom: 82px !important;
+    }
+    .a11y-toggle {
+        left: auto !important;
+        right: 16px !important;
+        bottom: 16px !important;
+    }
+}
+
+/* ---- Notices ---- */
+@media (max-width: 768px) {
+    .affiliate-notice { padding: 16px 16px !important; gap: 10px !important; }
+    .free-check-banner { padding: 20px 16px !important; }
+    .partner-section-header { font-size: 1.3rem; gap: 10px !important; }
+}
+
+/* The in-table "open an account" button is white on brand gold (2.4:1),
+   same as the site-wide CTA fix in v6.21. */
+.broker-comparison .open-btn,
+.broker-comparison .open-btn i {
+    color: var(--primary-blue) !important;
+    -webkit-text-fill-color: var(--primary-blue) !important;
+    font-weight: 700;
+}
+.broker-comparison .open-btn { background: var(--accent-gold) !important; }
+.broker-comparison .open-btn:hover { background: var(--accent-gold-light) !important; }
+
+/* ------------------------------------------------------------
+   v6.28 — Calculator results must never depend on an animation
+   Two separate problems stacked here:
+   1. script.js injected a second `@keyframes slideUp` for the error
+      toast (which uses translateX(-50%) to centre itself). Same name,
+      injected later, so it won the cascade — every .result-area was
+      shifted half its own width off the left edge of the screen.
+      On a phone that hid roughly a third of the budget results.
+      (Fixed at the source: the toast keyframes are now errorToast*.)
+   2. .result-area animated *from* opacity:0 with fill-mode none. If
+      the animation never runs — throttled background tab, bfcache
+      restore, a stalled timeline — the results stay invisible.
+      Animate the transform only, so the content is readable no
+      matter what the animation does.
+   ------------------------------------------------------------ */
+.result-area {
+    opacity: 1 !important;
+    animation: resultReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+@keyframes resultReveal {
+    from { transform: translateY(18px); }
+    to   { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .result-area { animation: none !important; transform: none !important; }
+}
+
+/* ------------------------------------------------------------
+   v6.29 — Mobile typography floor
+   A lot of secondary copy resolves to 11–12.8px on a phone
+   (taglines, periods, disclosures, legal text). Hebrew at that
+   size on a 375px screen is a squint. Nothing below ~13.5px.
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+    .pricing-tagline,
+    .pricing-period,
+    .form-note,
+    .form-hint,
+    .persona-tag,
+    .partners-disclosure,
+    .partner-role,
+    .stas-eyebrow,
+    .agent-details,
+    .agent-desc,
+    .affiliate-notice p,
+    .free-check-banner p,
+    .cross-link .cross-link-text p,
+    .section-subtitle-luxury span,
+    .article-meta,
+    .resource-card p {
+        font-size: 0.875rem !important;   /* 14px */
+        line-height: 1.6 !important;
+    }
+    .trust-badge { font-size: 0.8125rem !important; }        /* 13px */
+    footer .legal-disclaimer,
+    footer .legal-disclaimer p,
+    .legal-disclaimer { font-size: 0.8125rem !important; line-height: 1.75 !important; }
+    .service-video-card .svc-content p { font-size: 0.85rem !important; }
+    .tool-container p { font-size: 0.9375rem !important; }   /* 15px */
+    .tool-container .form-hint,
+    .tool-container small { font-size: 0.8125rem !important; }
+}
+
+/* ------------------------------------------------------------
+   v6.30 — Article back-link
+   Inline `color: var(--accent-gold)` is 2.4:1 on white, and the
+   link was an 18px-tall tap target. Also gets a pill so it reads
+   as the "back" control it is.
+   ------------------------------------------------------------ */
+.tool-container a[style*="--accent-gold"],
+.article-container a[style*="--accent-gold"],
+article a[style*="--accent-gold"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    color: var(--gold-text) !important;
+    background: rgba(201, 162, 39, 0.1);
+    border: 1px solid rgba(201, 162, 39, 0.32);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+.tool-container a[style*="--accent-gold"]:hover,
+.article-container a[style*="--accent-gold"]:hover,
+article a[style*="--accent-gold"]:hover {
+    background: rgba(201, 162, 39, 0.2);
+    border-color: var(--accent-gold);
+}
+/* Decorative heading icons keep the brighter gold but a touch deeper
+   so they hold up against the white background. */
+h2 > i[style*="--accent-gold"],
+h3 > i[style*="--accent-gold"],
+h4 > i[style*="--accent-gold"] {
+    color: var(--accent-gold-dark) !important;
+}
+
+/* ------------------------------------------------------------
+   v6.31 — Comparison table legibility on mobile
+   The page rule shrinks the table to 0.85em, which compounds with
+   the per-cell 0.9em/0.82em: notes ended up at 10px, and 60–88px
+   columns wrapped short phrases over five lines. Now that the
+   wrapper scrolls properly, the table can keep a readable size.
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+    .broker-comparison { font-size: 1rem !important; }
+    .broker-comparison thead th {
+        font-size: 0.8125rem !important;
+        padding: 12px 10px !important;
+    }
+    .broker-comparison tbody td {
+        font-size: 0.875rem !important;
+        padding: 12px 10px !important;
+        min-width: 104px;
+    }
+    .broker-comparison .notes-cell {
+        font-size: 0.8125rem !important;
+        max-width: none !important;
+        min-width: 190px;
+    }
+    .broker-comparison .broker-name { min-width: 120px; }
+    .broker-comparison tbody td small { font-size: 0.78rem !important; }
+    .table-wrapper .broker-comparison { min-width: 760px !important; }
+}

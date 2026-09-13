@@ -677,7 +677,7 @@ function showError(message) {
             display: flex;
             align-items: center;
             gap: 12px;
-            animation: slideDown 0.3s ease-out;
+            animation: errorToastIn 0.3s ease-out;
         `;
         document.body.appendChild(errorDiv);
     }
@@ -686,7 +686,7 @@ function showError(message) {
     
     // Remove after 4 seconds
     setTimeout(() => {
-        errorDiv.style.animation = 'slideUp 0.3s ease-out';
+        errorDiv.style.animation = 'errorToastOut 0.3s ease-out';
         setTimeout(() => errorDiv.remove(), 300);
     }, 4000);
 }
@@ -749,7 +749,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
    ============================================ */
 const style = document.createElement('style');
 style.textContent = `
-    @keyframes slideDown {
+    @keyframes errorToastIn {
         from {
             opacity: 0;
             transform: translateX(-50%) translateY(-20px);
@@ -760,7 +760,7 @@ style.textContent = `
         }
     }
     
-    @keyframes slideUp {
+    @keyframes errorToastOut {
         from {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
