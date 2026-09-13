@@ -90,7 +90,7 @@
             <a href="index.html">ראשי</a>
 
             <div class="dropdown">
-                <span class="dropbtn" tabindex="0" role="button" aria-haspopup="true">
+                <span class="dropbtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-calculator" aria-hidden="true"></i> כלים ▼
                 </span>
                 <div class="dropdown-content" role="menu">
@@ -103,20 +103,22 @@
                 </div>
             </div>
 
-            <a href="resources.html">מקורות מידע</a>
-            <a href="knowledge.html">מרכז ידע</a>
+            <a href="pages/resources.html">מקורות מידע</a>
+            <a href="pages/knowledge.html">מרכז ידע</a>
 
             <div class="dropdown">
-                <span class="dropbtn active" tabindex="0" role="button" aria-haspopup="true">
-                    <i class="fas fa-star" aria-hidden="true"></i> מומלצים ▼
+                <span class="dropbtn active" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-gift" aria-hidden="true"></i> הטבות ▼
                 </span>
                 <div class="dropdown-content" role="menu">
-                    <a href="recommended-invest.html" role="menuitem"><i class="fas fa-chart-line" aria-hidden="true"></i> השקעות ומסחר</a>
+                    <a href="pages/benefits.html" role="menuitem"><i class="fas fa-gift" aria-hidden="true"></i> הטבות וקישורים</a>
+                    <a href="recommended-invest.html" role="menuitem"><i class="fas fa-chart-line" aria-hidden="true"></i> השוואת חשבונות מסחר</a>
                     <a href="recommended-insurance.html" role="menuitem" class="active"><i class="fas fa-user-shield" aria-hidden="true"></i> ביטוח ופנסיה</a>
                 </div>
             </div>
 
-            <a href="about.html">אודות</a>
+            <a href="pages/partners.html">שותפים</a>
+            <a href="pages/about.html">אודות</a>
             <a href="https://calendar.app.google/sqr288yJLiTTyq4b6" target="_blank" rel="noopener" class="cta-button">
                 <i class="fas fa-calendar-check" aria-hidden="true"></i> תיאום פגישה
             </a>
@@ -183,17 +185,18 @@
                     </div>
                 </div>
 
-                <!-- Agent 2 - PLACEHOLDER -->
+                <!-- Agent 2 - slot reserved, no contact details published until a real partner is in place -->
                 <div class="agent-card">
                     <div class="agent-header">
                         <div class="agent-avatar">
-                            <i class="fas fa-user-tie" aria-hidden="true"></i>
+                            <i class="fas fa-user-plus" aria-hidden="true"></i>
                         </div>
                         <div class="agent-info">
-                            <h4>[שם הסוכן/ת]</h4>
+                            <h4>שותף נוסף — בקרוב</h4>
                             <div class="agent-specialty">ביטוח בריאות ומחלות קשות</div>
                         </div>
                     </div>
+                    <p class="agent-desc">אני בוחן כרגע סוכן/ת נוסף/ת להתמחות בביטוחי בריאות. עד שאמצא מישהו שאני באמת סומך עליו — אני מעדיף להשאיר את המקום ריק ולא להמליץ סתם.</p>
                     <ul class="agent-details">
                         <li><i class="fas fa-check" aria-hidden="true"></i> ביטוח בריאות פרטי</li>
                         <li><i class="fas fa-check" aria-hidden="true"></i> ביטוח מחלות קשות</li>
@@ -201,8 +204,7 @@
                         <li><i class="fas fa-check" aria-hidden="true"></i> ביטול כפל ביטוחים</li>
                     </ul>
                     <div class="agent-contact">
-                        <a href="tel:+97250000000" class="phone-btn"><i class="fas fa-phone" aria-hidden="true"></i> 050-000-0000</a>
-                        <a href="https://wa.me/97250000000" target="_blank" rel="noopener" class="whatsapp-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i> וואטסאפ</a>
+                        <a href="https://calendar.app.google/sqr288yJLiTTyq4b6" target="_blank" rel="noopener" class="phone-btn"><i class="fas fa-calendar-check" aria-hidden="true"></i> דברו איתי בינתיים</a>
                     </div>
                 </div>
 
@@ -263,7 +265,7 @@
     </main>
 
     <footer>
-        <p>© 2025 NEIL KAPPEL. Financial Planning & Strategy.</p>
+        <p>© <span class="current-year">2026</span> NEIL KAPPEL. Financial Planning & Strategy.</p>
         <p>
             ליצירת קשר: <a href="mailto:Neil.k.planning@gmail.com">Neil.k.planning@gmail.com</a> |
             טלפון: <a href="tel:+972545882618">054-5882618</a>

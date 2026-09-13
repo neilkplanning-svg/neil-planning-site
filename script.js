@@ -4453,3 +4453,65 @@ document.head.appendChild(spinnerCSS);
 
     console.log('✓ Luxury upgrades v4 initialized');
 })();
+
+/* ============================================================
+   AFFILIATE / REFERRAL LINK TRACKING
+   Every outbound partner link carries data-partner and
+   data-link-type ("personal" = referral bonus possible,
+   "general" = plain informational link).
+   Clicks are reported to GA4 when gtag is present, and always
+   kept locally so click counts survive even before analytics
+   is installed. Purely additive — never blocks the navigation.
+   ============================================================ */
+(function () {
+    'use strict';
+
+    var STORE_KEY = 'nk_partner_clicks';
+
+    function readStore() {
+        try {
+            return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function recordClick(partner, linkType) {
+        try {
+            var store = readStore();
+            var entry = store[partner] || { clicks: 0, type: linkType };
+            entry.clicks += 1;
+            entry.type = linkType;
+            entry.last = new Date().toISOString();
+            store[partner] = entry;
+            localStorage.setItem(STORE_KEY, JSON.stringify(store));
+        } catch (e) {
+            /* private mode / storage disabled — tracking is best-effort only */
+        }
+    }
+
+    function onPartnerClick(e) {
+        var link = e.target.closest('a[data-partner]');
+        if (!link) return;
+
+        var partner = link.getAttribute('data-partner');
+        var linkType = link.getAttribute('data-link-type') || 'general';
+
+        recordClick(partner, linkType);
+
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'affiliate_click', {
+                partner: partner,
+                link_type: linkType,
+                page: window.location.pathname,
+                transport_type: 'beacon'
+            });
+        }
+    }
+
+    /* Exposed so the click log can be read from the browser console:
+       nkPartnerClicks()  ->  { excellence: { clicks: 12, type: 'personal' }, ... } */
+    window.nkPartnerClicks = readStore;
+
+    document.addEventListener('click', onPartnerClick, true);
+})();
