@@ -11881,3 +11881,859 @@ img[loading="eager"] {
     }
 }
 
+
+/* ============================================================
+   v6 — VISUAL & UX OVERHAUL (September 2026)
+   Goals: WCAG-AA colour contrast, one consistent icon language,
+   real photography instead of placeholders, calmer layout rhythm,
+   and mobile ergonomics.
+   Loaded last on purpose — it settles conflicts left behind by
+   the earlier stacked "fix" layers.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   v6.1 — Accessible colour tokens
+   --gray-500/600 were only ever used for text (2.1:1 and 3.3:1
+   on white). Darkening the tokens fixes every muted paragraph,
+   caption and tagline across the whole site in one move.
+   ------------------------------------------------------------ */
+:root {
+    --gray-500: #656f7c;          /* was #adb5bd — 2.07:1  ->  5.1:1 */
+    --gray-600: #5a6572;          /* was #868e96 — 3.32:1  ->  6.2:1 */
+
+    /* Gold that actually passes AA as *text* on light surfaces.
+       The brand gold (#c9a227) stays for fills, borders and icons. */
+    --gold-text:    #7d6210;      /* 5.8:1 on white, 5.1:1 on cream */
+    --gold-on-dark: #e3c266;      /* 10:1 on the navy — for dark sections */
+
+    /* Shared scrim for text-over-media */
+    --scrim-media:  linear-gradient(180deg,
+                       rgba(15, 25, 35, 0.35) 0%,
+                       rgba(15, 25, 35, 0.62) 45%,
+                       rgba(15, 25, 35, 0.94) 100%);
+}
+
+/* ------------------------------------------------------------
+   v6.2 — Hero: readable headline, no portrait collision
+   ------------------------------------------------------------ */
+
+/* The headline was painted with a white-to-gold gradient text-fill.
+   The bottom half of every glyph landed on ~#c9a227 over a dark
+   video — effectively unreadable. Solid white + a real shadow. */
+.hero h1,
+.hero-content h1 {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    animation: none !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65),
+                 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px !important;
+    text-wrap: balance;
+}
+
+/* Trust badge: dark gold on a dark hero was ~3.5:1. */
+.hero .trust-badge,
+.trust-badge {
+    color: var(--gold-on-dark) !important;
+    background: rgba(201, 162, 39, 0.14) !important;
+    border: 1px solid rgba(227, 194, 102, 0.55) !important;
+    animation: none !important;          /* the pulsing ring was noise */
+}
+.hero .trust-badge i { color: var(--gold-on-dark) !important; }
+
+/* Gold inline links inside the hero */
+.hero .hero-subtitle a,
+.hero-content .hero-subtitle a { color: var(--gold-on-dark) !important; }
+.hero .hero-subtitle i { color: var(--gold-on-dark) !important; }
+
+.hero .hero-stat-value { color: var(--gold-on-dark) !important; }
+.hero .hero-stat-label { color: rgba(255, 255, 255, 0.88) !important; }
+
+/* Give the portrait its own lane so the headline stops running
+   across Neil's face. The portrait occupies the left 34%; the
+   content column now centres inside what is left. */
+@media (min-width: 1025px) {
+    .hero {
+        padding-left: min(38%, 540px) !important;
+        padding-right: var(--space-8) !important;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-portrait-wrap { width: 32% !important; max-width: 440px !important; }
+}
+
+/* Calm the hero background: particles + animated gradient + video
+   + floating orbs were four moving things competing at once. */
+.hero::before { opacity: 0.18 !important; animation-duration: 40s !important; }
+.hero { animation: none !important; }
+
+/* ------------------------------------------------------------
+   v6.3 — One icon language
+   Emoji in the pain-points grid clashed with the Font Awesome
+   icon tiles used everywhere else. Same tile, same gold, same size.
+   ------------------------------------------------------------ */
+.pain-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--cream), var(--ivory));
+    border: 1px solid var(--cream-deep);
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s ease, color 0.35s ease;
+}
+.pain-item:hover .pain-icon {
+    transform: translateY(-3px) scale(1.06) !important;
+    animation: none !important;
+    color: var(--primary-blue);
+    box-shadow: 0 10px 24px rgba(201, 162, 39, 0.28);
+}
+
+/* The "why me" list used green success ticks inside a gold brand. */
+.why-list li::before {
+    background: rgba(201, 162, 39, 0.14) !important;
+    color: var(--gold-text) !important;
+    border: 1px solid rgba(201, 162, 39, 0.4) !important;
+    font-size: 13px !important;
+}
+
+/* ------------------------------------------------------------
+   v6.4 — Gold text on light surfaces
+   ------------------------------------------------------------ */
+.brand-slogan,
+.section-badge,
+.persona-card .persona-tag,
+nav .dropbtn {
+    color: var(--gold-text) !important;
+}
+.section-badge {
+    background: rgba(201, 162, 39, 0.12) !important;
+    border: 1px solid rgba(201, 162, 39, 0.3) !important;
+}
+.persona-card .persona-tag { background: rgba(201, 162, 39, 0.13) !important; }
+
+/* Inline gold links inside light body copy */
+.section-subtitle-luxury a,
+.section-subtitle a { color: var(--gold-text) !important; font-weight: 700; }
+.section-subtitle-luxury span[style],
+.section-subtitle-luxury span[style] i { color: var(--gold-text) !important; }
+
+/* Quote attribution was ~2:1 */
+.quote-author { color: var(--gold-text) !important; }
+
+/* ------------------------------------------------------------
+   v6.5 — Service cards: text must survive the video behind it
+   ------------------------------------------------------------ */
+@media (min-width: 900px) {
+    /* auto-fit was producing an unbalanced 4 + 2 layout */
+    .services-video-grid { grid-template-columns: repeat(3, 1fr) !important; }
+}
+.service-video-card .svc-overlay {
+    background: var(--scrim-media) !important;
+}
+.service-video-card .svc-content h3 {
+    color: #fff !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    font-size: 1.2em;
+}
+.service-video-card .svc-content p {
+    color: rgba(255, 255, 255, 0.94) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+    line-height: 1.55;
+}
+.service-video-card .svc-num {
+    color: var(--gold-on-dark) !important;
+    background: rgba(15, 25, 35, 0.55);
+    border: 1px solid rgba(227, 194, 102, 0.4);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05em !important;
+    text-shadow: none !important;
+}
+/* A quiet affordance that these tiles are links */
+.service-video-card .svc-content::after {
+    content: "\f104";                    /* chevron-left = "forward" in RTL */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    color: var(--gold-on-dark);
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.service-video-card:hover .svc-content::after,
+.service-video-card:focus-visible .svc-content::after { opacity: 1; transform: translateX(0); }
+.service-video-card:focus-visible {
+    outline: 3px solid var(--accent-gold);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   v6.6 — Quote block: one quote mark, not three
+   ------------------------------------------------------------ */
+.buffett-quote::before,
+.buffett-quote::after { content: none !important; }
+.buffett-quote {
+    background: linear-gradient(135deg, var(--cream) 0%, #ffffff 55%, var(--cream) 100%) !important;
+    border: 1px solid var(--cream-deep) !important;
+    box-shadow: var(--paper-shadow);
+    padding: 52px 48px 40px !important;
+}
+.buffett-quote .quote-icon {
+    top: -26px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark)) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 22px rgba(201, 162, 39, 0.38) !important;
+}
+.buffett-quote .quote-text {
+    color: var(--primary-blue) !important;
+    font-size: clamp(1.15rem, 2vw, 1.5rem) !important;
+    line-height: 1.6 !important;
+}
+
+/* ------------------------------------------------------------
+   v6.7 — "Why me": a real photo instead of a monogram placeholder
+   ------------------------------------------------------------ */
+.why-image {
+    padding: 28px !important;
+    background: linear-gradient(160deg, #ffffff 0%, var(--cream) 100%) !important;
+    border: 1px solid var(--cream-deep) !important;
+    box-shadow: var(--paper-shadow);
+}
+.why-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-width: 300px;
+    margin: 0 auto 22px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(15, 25, 35, 0.18);
+}
+.why-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 34% 26%;     /* keeps the face in frame on every crop */
+    display: block;
+}
+.why-photo-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold-light);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(15, 25, 35, 0.35);
+}
+.why-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+}
+.why-role {
+    font-size: 0.95rem;
+    color: var(--gray-600);
+    margin-top: 6px;
+}
+.why-credentials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 18px;
+}
+.why-credential {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold-text);
+    background: rgba(201, 162, 39, 0.12);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 999px;
+    padding: 5px 12px;
+    white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   v6.8 — Pricing: make the recommended plan look chosen
+   ------------------------------------------------------------ */
+.pricing-card { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+.pricing-card.featured {
+    box-shadow: 0 20px 48px rgba(201, 162, 39, 0.22) !important;
+    border-color: var(--accent-gold) !important;
+}
+@media (min-width: 1025px) {
+    .pricing-card.featured { transform: translateY(-10px); }
+    .pricing-card.featured:hover { transform: translateY(-16px); }
+}
+.pricing-card:hover { transform: translateY(-6px); }
+.pricing-card.featured .pricing-price { color: var(--gold-text) !important; }
+
+/* ------------------------------------------------------------
+   v6.9 — Forms: no premature "success" green, brand-coloured focus
+   Calculator inputs ship with default values and no placeholder,
+   so `:valid:not(:placeholder-shown)` painted every field green
+   before the user had touched anything.
+   ------------------------------------------------------------ */
+.form-group input:valid:not(:placeholder-shown),
+.form-group input.valid,
+.tool-container input:valid,
+.tool-container select:valid {
+    border-color: #d9d2c2 !important;
+    background-image: none !important;
+}
+/* Only flag a problem once the field has really been interacted with */
+.form-group input:user-invalid,
+.tool-container input:user-invalid {
+    border-color: var(--danger) !important;
+}
+.tool-container input,
+.tool-container select,
+.contact-form input,
+.contact-form textarea {
+    border: 1.5px solid #d9d2c2 !important;
+    background: #ffffff !important;
+    color: var(--gray-900) !important;
+}
+.tool-container input:hover,
+.contact-form input:hover,
+.contact-form textarea:hover { border-color: #bfae7e !important; }
+.tool-container input:focus,
+.tool-container select:focus,
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.22) !important;
+    outline: none !important;
+}
+::placeholder { color: #7d838b !important; opacity: 1 !important; }   /* was ~2.5:1 */
+
+.form-note,
+.form-hint { color: var(--gray-600) !important; }
+.required { color: #c0392b !important; }
+
+/* ------------------------------------------------------------
+   v6.10 — Footer: the fine print was 3.8:1 white-on-navy
+   ------------------------------------------------------------ */
+footer .footer-about p,
+footer .footer-nav a,
+footer .footer-tools a,
+footer .footer-contact a { color: rgba(255, 255, 255, 0.86) !important; }
+footer .footer-bottom p,
+footer .footer-bottom span { color: rgba(255, 255, 255, 0.82) !important; }
+footer .legal-disclaimer summary { color: rgba(255, 255, 255, 0.88) !important; }
+footer .legal-disclaimer p { color: rgba(255, 255, 255, 0.78) !important; line-height: 1.8; }
+footer .legal-disclaimer a { color: var(--gold-on-dark) !important; }
+footer h4 { color: var(--gold-on-dark) !important; }
+footer .footer-nav a:hover,
+footer .footer-tools a:hover,
+footer .footer-contact a:hover { color: var(--gold-on-dark) !important; }
+
+/* ------------------------------------------------------------
+   v6.11 — Sub-page heroes over photography
+   ------------------------------------------------------------ */
+.partners-hero,
+.benefits-hero {
+    background-color: var(--primary-blue);
+}
+.partners-hero > *,
+.benefits-hero > * { position: relative; z-index: 1; }
+.partners-hero p,
+.benefits-hero p,
+.tool-header p { color: rgba(255, 255, 255, 0.93) !important; }
+.partners-hero a,
+.benefits-hero a,
+.tool-header a { color: var(--gold-on-dark) !important; }
+
+/* ------------------------------------------------------------
+   v6.12 — Mobile ergonomics
+   ------------------------------------------------------------ */
+@media (max-width: 992px) {
+    /* The header became sticky in a later layer but the body kept the
+       70px offset meant for a *fixed* header — leaving a dead cream
+       band above the logo on every phone. */
+    body { padding-top: 0 !important; }
+}
+
+@media (max-width: 768px) {
+    /* Three stat cards, one per screen-height, is a lot of scrolling
+       before the first real content. Put them back on one row. */
+    .hero-stats {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        width: 100%;
+        max-width: 460px;
+        margin-inline: auto !important;
+    }
+    .hero-stats .hero-stat {
+        padding: 12px 6px !important;
+        min-width: 0 !important;
+        width: auto !important;
+        margin: 0 !important;
+    }
+    .hero-stat-value { font-size: 1.5rem !important; }
+    .hero-stat-label { font-size: 0.7rem !important; line-height: 1.3 !important; }
+
+    .hero { min-height: auto !important; padding: 36px 18px 52px !important; }
+    .hero h1 { font-size: clamp(1.7rem, 7.5vw, 2.2rem) !important; }
+    .hero-subtitle { font-size: 1rem !important; }
+    .hero-cta { display: grid !important; gap: 10px; width: 100%; max-width: 460px; margin-inline: auto; }
+    .hero-cta .cta-button { width: 100%; justify-content: center; }
+
+    /* Floating controls were sitting on top of the content */
+    .whatsapp-float { bottom: 16px !important; left: 16px !important; }
+    .buffett-quote { padding: 44px 22px 32px !important; margin: 48px 16px !important; }
+    .pain-icon { width: 56px; height: 56px; font-size: 23px; }
+}
+
+/* ------------------------------------------------------------
+   v6.13 — Motion & polish
+   ------------------------------------------------------------ */
+.reveal { transition-duration: 0.55s !important; }
+
+/* Cheaper than repainting a fixed background on every scroll frame */
+@media (max-width: 992px) {
+    body { background-attachment: scroll !important; }
+}
+
+/* Consistent, visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--accent-gold) !important;
+    outline-offset: 3px !important;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before { animation: none !important; }
+    .reveal, .fade-in-up { transition: none !important; }
+}
+
+/* ------------------------------------------------------------
+   v6.14 — `strong` must inherit its colour
+   The base rule pinned every <strong> to --gray-800 (#343a40).
+   Inside the dark hero and any dark panel that produced near-black
+   bold text on a near-black background (~1.5:1). Bold weight is
+   already the emphasis; the colour should follow its context.
+   ------------------------------------------------------------ */
+strong, b { color: inherit; }
+
+.hero .hero-subtitle strong,
+.hero-content .hero-subtitle strong { color: #ffffff !important; }
+.hero .hero-subtitle span[style] { opacity: 1 !important; }
+
+/* Dark surfaces where bold text also needs to stay light */
+.tool-header strong,
+.partners-hero strong,
+.benefits-hero strong,
+footer strong,
+.service-video-card strong { color: inherit !important; }
+
+/* ------------------------------------------------------------
+   v6.15 — Page background: stop repainting a fixed gradient
+   `background-attachment: fixed` on <body> forces a full-viewport
+   repaint of two radial gradients on every scroll frame (and is
+   the classic cause of scroll jank on mobile Safari/Chrome).
+   Same look, painted once, on its own fixed compositor layer.
+   ------------------------------------------------------------ */
+body {
+    background: var(--ivory) !important;
+    background-attachment: scroll !important;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201, 162, 39, 0.07) 0%, transparent 65%),
+        radial-gradient(ellipse at top right, rgba(15, 25, 35, 0.04) 0%, transparent 50%);
+}
+
+/* ------------------------------------------------------------
+   v6.16 — Pricing feature bullets
+   '◆' has no glyph in Almoni Neue, so each bullet fell back to a
+   stray orange box. A tick also says "included" better than a
+   diamond, and matches the persona lists.
+   ------------------------------------------------------------ */
+.pricing-card .pricing-features li {
+    padding-right: 30px !important;
+}
+.pricing-card .pricing-features li::before {
+    content: '\2713' !important;             /* ✓ */
+    font-family: system-ui, "Segoe UI Symbol", sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(201, 162, 39, 0.14);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    color: var(--gold-text) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 7px !important;
+}
+.pricing-card.featured .pricing-features li::before {
+    background: rgba(201, 162, 39, 0.22);
+    border-color: var(--accent-gold);
+}
+
+/* ------------------------------------------------------------
+   v6.17 — Portrait framing + RTL list markers
+   ------------------------------------------------------------ */
+/* The source photo is a wide restaurant shot; cover alone showed
+   the whole table. Zoom into the subject. */
+.why-photo img {
+    transform: scale(1.4);
+    transform-origin: 30% 58%;
+}
+
+/* The tick sat at the far LEFT of a right-aligned Hebrew line, so
+   the marker and its text were a card-width apart. */
+.why-list li {
+    padding: 20px 44px 20px 0 !important;
+}
+.why-list li::before {
+    right: 0 !important;
+    left: auto !important;
+}
+.why-list li:hover {
+    padding: 24px 52px 24px 16px !important;
+}
+
+/* ------------------------------------------------------------
+   v6.18 — Neutralise the JS-applied "valid" green as well
+   A green ring on every correctly-typed number is visual noise
+   (and off-brand). Errors still get a clear red state.
+   ------------------------------------------------------------ */
+.input-valid,
+input.input-valid,
+.tool-container input.input-valid,
+.tool-container input.valid {
+    border-color: #d9d2c2 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+}
+.input-valid:focus,
+.tool-container input.valid:focus {
+    border-color: var(--accent-gold) !important;
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.22) !important;
+}
+.input-invalid,
+input.input-invalid,
+.tool-container input.invalid {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
+}
+
+/* ------------------------------------------------------------
+   v6.19 — Remaining gold-on-light text
+   --gold-deep (#a68518) is 3.51:1 on white: fine for icons and
+   large numerals, too low for links and small labels. Several
+   pages set it through inline styles, so catch those too.
+   ------------------------------------------------------------ */
+.stas-eyebrow,
+.partner-eyebrow,
+.partners-disclosure a,
+.benefits-note a,
+[style*="--gold-deep"]:is(a, span, strong, li, p, div) {
+    color: var(--gold-text) !important;
+}
+/* ...but icons keep the brighter brand gold (non-text contrast) */
+[style*="--gold-deep"] > i,
+i[style*="--gold-deep"] {
+    color: var(--gold-deep) !important;
+}
+/* Dark surfaces keep the light gold */
+.hero [style*="--gold-deep"],
+footer [style*="--gold-deep"],
+.tool-header [style*="--gold-deep"],
+.partners-hero [style*="--gold-deep"],
+.benefits-hero [style*="--gold-deep"] {
+    color: var(--gold-on-dark) !important;
+}
+
+/* Sub-page footers use a <div class="legal-disclaimer">, not <p> */
+footer .legal-disclaimer,
+footer .legal-disclaimer div,
+footer .legal-disclaimer strong {
+    color: rgba(255, 255, 255, 0.8) !important;
+    line-height: 1.8;
+}
+footer p a { color: var(--gold-on-dark) !important; }
+
+/* ------------------------------------------------------------
+   v6.20 — Knowledge / article cards
+   `.read-more` and the "featured" tag both sat at 2.42:1 — the
+   brand gold (#c9a227) is a fill colour, not a text colour.
+   ------------------------------------------------------------ */
+.read-more,
+.article-card .read-more,
+.resource-card .read-more {
+    color: var(--gold-text) !important;
+}
+.read-more i { transition: transform 0.2s ease; }
+.read-more:hover i { transform: translateX(-4px); }
+
+.article-tag {
+    background: rgba(201, 162, 39, 0.14) !important;
+    color: var(--gold-text) !important;
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    letter-spacing: 0.02em;
+}
+/* The "recommended" tag needs to stand out *and* be readable:
+   solid deep gold behind white is 5.9:1. */
+.article-card .article-tag[style],
+.article-tag.featured {
+    background: var(--gold-text) !important;
+    color: #ffffff !important;
+    border-color: var(--gold-text);
+}
+
+/* The interstitial logo was #343a40 on navy (1.5:1) */
+.page-transition-overlay .transition-logo { color: var(--accent-gold-light) !important; }
+
+/* Whole card is the click target — make that obvious */
+.article-card,
+.resource-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.article-card:hover,
+.resource-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 162, 39, 0.45);
+}
+.article-card:focus-within {
+    outline: 3px solid var(--accent-gold);
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   v6.21 — Gold buttons: dark label, not white
+   White on the brand gold (#c9a227) is 2.4:1 — it fails even the
+   3:1 large-text floor, and it applies to every primary CTA on
+   the site. Deep navy on the same gold is 7.4:1, keeps the gold
+   exactly as-is, and reads more like gold foil than a wash.
+   ------------------------------------------------------------ */
+.cta-button,
+.cta-button:visited,
+.pricing-card.featured .pricing-cta,
+.calc-btn,
+.submit-button,
+.partner-cta,
+.stas-contact-btn,
+.benefit-cta {
+    color: var(--primary-blue) !important;
+    -webkit-text-fill-color: var(--primary-blue) !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+.cta-button i,
+.pricing-card.featured .pricing-cta i,
+.calc-btn i,
+.submit-button i,
+.partner-cta i,
+.stas-contact-btn i,
+.benefit-cta i {
+    color: var(--primary-blue) !important;
+}
+.cta-button:hover,
+.calc-btn:hover,
+.submit-button:hover,
+.pricing-card.featured .pricing-cta:hover {
+    color: var(--primary-blue) !important;
+    -webkit-text-fill-color: var(--primary-blue) !important;
+}
+
+/* The ghost/secondary button stays light on the dark hero */
+.cta-button-secondary,
+.cta-button.cta-button-secondary {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+}
+.cta-button-secondary i { color: #ffffff !important; }
+.cta-button-secondary:hover {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: #ffffff !important;
+}
+
+/* Navy-filled buttons keep white text */
+.pricing-card .pricing-cta,
+.pricing-card .pricing-cta i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+.pricing-card.featured .pricing-cta,
+.pricing-card.featured .pricing-cta i {
+    color: var(--primary-blue) !important;
+    -webkit-text-fill-color: var(--primary-blue) !important;
+}
+
+/* ------------------------------------------------------------
+   v6.22 — Dark CTA panels inside the calculators
+   `.tool-container p { color: var(--gray-700) !important }` is a
+   blanket rule, so the white inline colour on the navy result-CTA
+   banner lost — dark grey on navy, about 1.6:1.
+   ------------------------------------------------------------ */
+.tool-container [style*="primary-blue"] p,
+.tool-container [style*="primary-blue"] label,
+.tool-container [style*="navy-deep"] p,
+[style*="primary-blue"] > p {
+    color: rgba(255, 255, 255, 0.93) !important;
+}
+.tool-container [style*="primary-blue"] h2,
+.tool-container [style*="primary-blue"] h3,
+[style*="primary-blue"] > h2 {
+    color: #ffffff !important;
+}
+
+/* ------------------------------------------------------------
+   v6.23 — Semantic colours that work as text
+   The stock Tailwind-ish semantics were tuned as *fills*:
+     success #10b981  2.5:1 on white, 2.5:1 behind white
+     danger  #ef4444  3.8:1
+     warning #f59e0b  2.2:1
+     info    #3b82f6  3.0:1
+   The budget calculator uses them for totals, summary values and
+   the 50/30/20 bar labels, so every one of those failed. Deeper
+   shades keep the traffic-light language and pass AA in both
+   directions (as text on white/tinted, and behind white labels).
+   The --*-light background tints are unchanged.
+   ------------------------------------------------------------ */
+:root {
+    --success: #0f7a5a;   /* 5.3:1 */
+    --danger:  #c0392b;   /* 5.4:1 */
+    --warning: #9a6100;   /* 5.1:1 */
+    --info:    #1d4ed8;   /* 6.7:1 */
+}
+
+/* Secondary "add another" button was gold-deep on a light grey */
+.add-btn,
+.add-btn i,
+.add-btn:hover i { color: var(--gold-text) !important; }
+.add-btn { border-color: rgba(201, 162, 39, 0.5) !important; }
+.add-btn:hover {
+    background: rgba(201, 162, 39, 0.1) !important;
+    border-color: var(--accent-gold) !important;
+}
+
+/* 50/30/20 bar: labels sit on the fill, so they need weight too */
+.ratio-segment {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ------------------------------------------------------------
+   v6.24 — Decorative glyphs need a font that actually has them
+   Almoni Neue is a Hebrew face with no symbol coverage, so
+   markers like ◆ ✦ ▼ ▶ • rendered as stray boxes. Pin them to a
+   symbol-capable stack (and give list markers the same tick
+   treatment used in the pricing and persona lists).
+   ------------------------------------------------------------ */
+details summary::after,
+footer .legal-disclaimer summary::before,
+.custom-list li::before,
+.form-hint::before,
+.partner-card .partner-benefits li::before {
+    font-family: system-ui, "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif !important;
+}
+
+.partner-card .partner-benefits li { padding-right: 30px !important; }
+.partner-card .partner-benefits li::before {
+    content: '\2713' !important;
+    font-size: 12px !important;
+    font-weight: 700;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+    top: 3px !important;
+    border-radius: 50%;
+    background: rgba(201, 162, 39, 0.14);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    color: var(--gold-text) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ------------------------------------------------------------
+   v6.25 — Last white-on-gold surface
+   ------------------------------------------------------------ */
+.stas-monogram,
+.partner-monogram {
+    color: var(--primary-blue) !important;
+    text-shadow: none !important;
+}
+
+/* ------------------------------------------------------------
+   v6.26 — Keep the whole gold button inside AA
+   The CTA gradient ran 500 -> 600 -> 700 (#846913). Navy on that
+   darkest corner is 3.4:1, so the far edge of every button was
+   still short. Ending on 600 keeps the same dimensional sheen and
+   holds ≥5:1 right across the fill.
+   ------------------------------------------------------------ */
+.cta-button,
+.calc-btn,
+.submit-button,
+.pricing-card.featured .pricing-cta,
+.partner-cta,
+.benefit-cta {
+    background: linear-gradient(145deg,
+        var(--accent-gold-light) 0%,
+        var(--accent-gold) 45%,
+        var(--accent-gold-dark) 100%) !important;
+}
+.cta-button:hover,
+.calc-btn:hover,
+.submit-button:hover,
+.pricing-card.featured .pricing-cta:hover {
+    background: linear-gradient(145deg,
+        #f0d178 0%,
+        var(--accent-gold-light) 50%,
+        var(--accent-gold) 100%) !important;
+}
+/* the secondary/ghost button opted out of the gold fill above */
+.cta-button.cta-button-secondary,
+.cta-button.cta-button-secondary:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+.cta-button.cta-button-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}

@@ -1508,10 +1508,33 @@ const animateOnScroll = new IntersectionObserver((entries) => {
 document.addEventListener('DOMContentLoaded', () => {
     // Animate sections on scroll
     const animateSections = document.querySelectorAll('.pain-item, .step-card, .article-card, .resource-card, .testimonial-card, .section-header');
-    animateSections.forEach((el, index) => {
-        el.style.transitionDelay = `${index * 0.1}s`;
+    // Stagger *within* each row/grid, not across the whole document.
+    // A flat `index * 0.1s` meant the last cards on a long page waited
+    // several seconds after scrolling into view before they appeared.
+    const groupCounters = new Map();
+    animateSections.forEach((el) => {
+        const group = el.parentElement || document.body;
+        const i = groupCounters.get(group) || 0;
+        groupCounters.set(group, i + 1);
+        el.style.transitionDelay = `${Math.min(i * 0.09, 0.36)}s`;
         el.classList.add('scroll-animate');
         animateOnScroll.observe(el);
+    });
+
+    // Safety net: nothing should stay invisible because an observer
+    // never fired (bfcache restore, print, layout shift, hidden tab).
+    const revealStragglers = () => {
+        document.querySelectorAll('.scroll-animate:not(.animate-visible)').forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('animate-visible');
+        });
+    };
+    setTimeout(revealStragglers, 1200);
+    window.addEventListener('pageshow', revealStragglers);
+    window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.scroll-animate, .reveal').forEach(el => {
+            el.classList.add('animate-visible', 'revealed');
+        });
     });
     
     // Note: Stat counters are handled by StatCounter.init() at the end of the file
