@@ -26,7 +26,6 @@
         .broker-comparison tbody td:last-child { border-left: none; }
         .broker-comparison .broker-name { font-weight: 700; color: var(--primary-blue); font-size: 1em; white-space: nowrap; }
         .broker-comparison .broker-name small { display: block; font-weight: 400; color: var(--gray-500); font-size: 0.8em; margin-top: 2px; }
-        .broker-comparison .highlight-row { background: linear-gradient(135deg, var(--accent-gold-subtle) 0%, rgba(201,162,39,0.05) 100%) !important; border-right: 3px solid var(--accent-gold); }
         .broker-comparison .open-btn { display: inline-block; padding: 8px 16px; background: var(--accent-gold); color: white; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.85em; transition: var(--transition-base); white-space: nowrap; }
         .broker-comparison .open-btn:hover { background: var(--accent-gold-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
         .broker-comparison .notes-cell { text-align: right; font-size: 0.82em; line-height: 1.6; max-width: 200px; }
@@ -115,8 +114,7 @@
                 </span>
                 <div class="dropdown-content" role="menu">
                     <a href="pages/benefits.html" role="menuitem"><i class="fas fa-gift" aria-hidden="true"></i> הטבות וקישורים</a>
-                    <a href="recommended-invest.html" role="menuitem" class="active"><i class="fas fa-chart-line" aria-hidden="true"></i> השוואת חשבונות מסחר</a>
-                    <a href="recommended-insurance.html" role="menuitem"><i class="fas fa-user-shield" aria-hidden="true"></i> ביטוח ופנסיה</a>
+                    <a href="recommended-invest.html" role="menuitem" class="active"><i class="fas fa-chart-line" aria-hidden="true"></i> השקעות ומסחר</a>
                 </div>
             </div>
 
@@ -138,8 +136,7 @@
         <div class="affiliate-notice">
             <i class="fas fa-info-circle" aria-hidden="true"></i>
             <p><strong>גילוי נאות:</strong> חלק מהקישורים בעמוד זה הם קישורי שותפים (affiliate). המשמעות היא שאם תפתחו חשבון דרך הקישור, אני עשוי לקבל תגמול מהגוף הפיננסי. <strong>זה לא משפיע על המחיר שלכם</strong> – התנאים זהים לפתיחה ישירה. אני ממליץ רק על מוצרים ופלטפורמות שאני מכיר, בדקתי ומאמין שיתרמו לכם.
-            <br><br>
-            <strong>ספציפית בטבלה שלמטה:</strong> השורות המודגשות (<strong>אקסלנס טרייד</strong> ו־<strong>פסגות טרייד</strong>) הן קישורים אישיים שלי. שאר השורות הן הפניה רגילה לאתר הגוף – בלי תגמול כלשהו אליי. הטבלה מסודרת לפי תנאים, לא לפי מי משלם לי.</p>
+            הטבלה מסודרת לפי התנאים שהם מציעים, לא לפי מי משלם לי.</p>
         </div>
 
         <!-- ==================== SELF-TRADING COMPARISON ==================== -->
@@ -149,6 +146,14 @@
                 השוואת פלטפורמות מסחר עצמאי
             </h2>
             <p class="partner-section-desc">פתיחת חשבון מסחר עצמאי מאפשרת לכם לקנות ולמכור מניות, קרנות מחקות ותעודות סל בעצמכם – ללא תלות ביועץ, עם עמלות נמוכות בהרבה. להלן השוואה מקיפה של בתי ההשקעות המובילים בישראל.</p>
+
+            <div style="background: rgba(15,25,35,0.04); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.92em; color: var(--gray-700);">
+                <i class="fas fa-external-link-alt" style="color: var(--gold-deep);" aria-hidden="true"></i>
+                <strong>רוצים להצליב מול מקור נוסף?</strong>
+                <a href="https://www.supermarker.themarker.com/Account/CompareInvestmentAccounts.aspx" target="_blank" rel="noopener" style="color: var(--gold-deep); font-weight: 700;">
+                    סופרמרקר TheMarker — השוואת חשבונות השקעה &laquo;
+                </a>
+            </div>
 
             <p class="table-scroll-hint">
                 <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
@@ -169,10 +174,9 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- אקסלנס טרייד - HIGHLIGHTED (affiliate) -->
-                        <tr class="highlight-row">
+                        <tr>
                             <td>
-                                <div class="broker-name">אקסלנס טרייד<small>קישור אישי — הפניקס בית השקעות</small></div>
+                                <div class="broker-name">אקסלנס טרייד<small>הפניקס בית השקעות</small></div>
                             </td>
                             <td>15,000 ש"ח</td>
                             <td>15 ש"ח (מתקזז)</td>
@@ -180,12 +184,11 @@
                             <td>0.07% <br><small>מינימום 3 ש"ח</small></td>
                             <td>1 סנט <br><small>מינ' $5/$6.5</small></td>
                             <td class="notes-cell">מסחר עצמאי במניות ותעודות סל בארה"ב. שברי מניות.</td>
-                            <td><a href="https://xnestrade.xnes.co.il/page/101?customerCode=6f837bbf" target="_blank" rel="noopener sponsored" class="open-btn" data-partner="excellence" data-link-type="personal"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פתיחה</a></td>
+                            <td><a href="https://xnestrade.xnes.co.il/page/101?customerCode=6f837bbf" target="_blank" rel="noopener sponsored" class="open-btn" data-partner="excellence"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פתיחה</a></td>
                         </tr>
-                        <!-- פסגות - HIGHLIGHTED (personal link) -->
-                        <tr class="highlight-row">
+                        <tr>
                             <td>
-                                <div class="broker-name">פסגות טרייד<small>קישור אישי — חבר מביא חבר</small></div>
+                                <div class="broker-name">פסגות טרייד<small>מסלול חבר מביא חבר</small></div>
                             </td>
                             <td>10,000 ש"ח</td>
                             <td class="no-fee">אין</td>
@@ -193,7 +196,7 @@
                             <td>0.06% <br><small>מינימום 2 ש"ח</small></td>
                             <td>1 סנט <br><small>מינ' $6</small></td>
                             <td class="notes-cell">ללא עמלות ק/מ בקרנות אקטיביות (כולל כספיות). אופציה להוראת קבע.</td>
-                            <td><a href="https://www.psagotrade.com/friendaffiliate/?account=150230758" target="_blank" rel="noopener sponsored" class="open-btn" data-partner="psagot-trade" data-link-type="personal"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פתיחה</a></td>
+                            <td><a href="https://www.psagotrade.com/friendaffiliate/?account=150230758" target="_blank" rel="noopener sponsored" class="open-btn" data-partner="psagot-trade"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פתיחה</a></td>
                         </tr>
                         <!-- מיטב טרייד -->
                         <tr>
@@ -304,24 +307,51 @@
             </div>
         </section>
 
+        <!-- ==================== GEMEL IRA SECTION ==================== -->
+        <section class="partner-section">
+            <h2 class="partner-section-header">
+                <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                קופות גמל IRA — בניהול אישי
+            </h2>
+            <p class="partner-section-desc">בקופת גמל IRA אתם בוחרים בעצמכם את הרכב ההשקעה במקום להישען על מסלול מוכן: בוחרים מניות, אג"ח או קרנות, חוסכים בדמי ניהול ומתאימים את התיק לאסטרטגיה שלכם. מתאים למי שכבר מרגיש בנוח עם ניהול עצמאי.</p>
+
+            <div class="gemel-grid">
+                <div class="gemel-card">
+                    <h4><i class="fas fa-mountain" style="color: var(--accent-gold);" aria-hidden="true"></i> מור גמל IRA</h4>
+                    <p>בחירה עצמאית של מסלולים, השקעה ישירה במניות, אג"ח וקרנות. דמי ניהול תחרותיים וגישה דרך אפליקציה.</p>
+                    <a href="https://www.more-invest.co.il/" target="_blank" rel="noopener" class="cta-button"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פרטים נוספים</a>
+                </div>
+                <div class="gemel-card">
+                    <h4><i class="fas fa-chart-pie" style="color: var(--accent-gold);" aria-hidden="true"></i> אלטשולר שחם IRA</h4>
+                    <p>מותג מוביל בשוק הגמל, גיוון רחב של אפיקי השקעה, פלטפורמה דיגיטלית מתקדמת ושקיפות מלאה בעמלות.</p>
+                    <a href="https://www.as-invest.co.il/" target="_blank" rel="noopener" class="cta-button"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פרטים נוספים</a>
+                </div>
+                <div class="gemel-card">
+                    <h4><i class="fas fa-balance-scale" style="color: var(--accent-gold);" aria-hidden="true"></i> מיטב גמל IRA</h4>
+                    <p>גמישות בבחירת ההשקעות, גישה לקרנות מובילות ומעבר חופשי בין מסלולים.</p>
+                    <a href="https://www.meitav.co.il/" target="_blank" rel="noopener" class="cta-button"><i class="fas fa-external-link-alt" aria-hidden="true"></i> פרטים נוספים</a>
+                </div>
+            </div>
+        </section>
+
         <!-- ==================== CROSS LINK TO BENEFITS ==================== -->
         <div class="cross-link">
             <i class="fas fa-gift section-icon" aria-hidden="true"></i>
             <div class="cross-link-text">
-                <h4>יש עוד הטבות מעבר לחשבון מסחר</h4>
-                <p>קאשבק על קניות, הלוואות מגובות נדל"ן, קופות גמל IRA, עו״ש דיגיטלי וכרטיסי אשראי — הכל בעמוד אחד</p>
+                <h4>הטבות לחיי היומיום</h4>
+                <p>קאשבק על קניות, אפליקציות לניהול תקציב, הלוואות מגובות נדל"ן, עו״ש דיגיטלי וכרטיסי אשראי</p>
             </div>
             <a href="pages/benefits.html" class="cta-button"><i class="fas fa-arrow-left" aria-hidden="true"></i> לעמוד ההטבות</a>
         </div>
 
-        <!-- ==================== CROSS LINK TO INSURANCE ==================== -->
+        <!-- ==================== CROSS LINK TO PARTNERS ==================== -->
         <div class="cross-link">
             <i class="fas fa-user-shield section-icon" aria-hidden="true"></i>
             <div class="cross-link-text">
-                <h4>מחפשים סוכן ביטוח מומלץ?</h4>
-                <p>סוכנים שאני מכיר ועובד איתם – ביטוח חיים, בריאות, פנסיה והשתלמות</p>
+                <h4>ביטוח ופנסיה? יש לי שותף מקצועי</h4>
+                <p>סוכן ביטוח שאני עובד איתו באופן קבוע — פנסיה, גמל, השתלמות, ביטוחי חיים ובריאות</p>
             </div>
-            <a href="recommended-insurance.html" class="cta-button"><i class="fas fa-arrow-left" aria-hidden="true"></i> לעמוד ביטוח ופנסיה</a>
+            <a href="pages/partners.html" class="cta-button"><i class="fas fa-arrow-left" aria-hidden="true"></i> לעמוד השותפים</a>
         </div>
 
         <!-- ==================== RELATED ARTICLES ==================== -->

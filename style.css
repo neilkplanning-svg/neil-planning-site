@@ -11401,12 +11401,7 @@ h1, h2, h3, h4 {
     flex-direction: column;
     text-decoration: none;
     color: inherit;
-}
-.partner-card.featured-partner {
-    border: 2px solid var(--gold-soft);
-    background: linear-gradient(135deg, #fff, var(--cream));
-    box-shadow: 0 12px 32px rgba(201, 162, 39, 0.18);
-}
+}
 .partner-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(15, 25, 35, 0.12);
@@ -11475,10 +11470,7 @@ h1, h2, h3, h4 {
 .partner-card .partner-cta:hover {
     background: var(--gold-deep);
     transform: translateY(-2px);
-}
-.partner-card.featured-partner .partner-cta {
-    background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
-}
+}
 
 /* ---------- 9. Section header gold accent ---------- */
 .section-title-luxury {
@@ -11771,22 +11763,8 @@ img[loading="eager"] {
     opacity: 1 !important;
 }
 
-/* ---------- 13. AFFILIATE BADGE on benefits cards ---------- */
-.affiliate-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.72em;
-    font-weight: 700;
-    z-index: 2;
-    box-shadow: 0 4px 12px rgba(201, 162, 39, 0.3);
-}
+/* ---------- 13. AFFILIATE BADGE on benefits cards ---------- */
 .partner-card { position: relative; }
-.partner-card.featured-partner { padding-top: 40px; }
 
 /* Prevent video autoplay drain on data-saver connections */
 @media (prefers-reduced-motion: reduce) {
@@ -12743,49 +12721,9 @@ footer .legal-disclaimer summary::before,
    Distinguishes a personal referral link (Neil may earn
    a referral bonus) from a plain informational link.
    ============================================ */
-.affiliate-badge.neutral {
-    background: var(--cream-deep);
-    color: var(--gray-700);
-    box-shadow: none;
-    border: 1px solid rgba(15, 25, 35, 0.08);
-}
 .partner-card { padding-top: 40px; }
 
 /* Legend above the card grids */
-.link-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    align-items: center;
-    background: rgba(15, 25, 35, 0.03);
-    border-radius: 10px;
-    padding: 12px 18px;
-    margin-bottom: 22px;
-    font-size: 0.88em;
-    color: var(--gray-700);
-}
-.link-legend .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-.link-legend .legend-chip {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.85em;
-    font-weight: 700;
-    white-space: nowrap;
-}
-.link-legend .legend-chip.personal {
-    background: linear-gradient(135deg, var(--gold-soft), var(--gold-deep));
-    color: #fff;
-}
-.link-legend .legend-chip.general {
-    background: var(--cream-deep);
-    color: var(--gray-700);
-    border: 1px solid rgba(15, 25, 35, 0.08);
-}
 
 /* Risk callout for higher-risk products (P2P / alternative credit) */
 .risk-note {
@@ -12801,7 +12739,6 @@ footer .legal-disclaimer summary::before,
 .risk-note strong { color: #6b4e07; }
 
 @media (max-width: 640px) {
-    .link-legend { flex-direction: column; align-items: flex-start; gap: 10px; }
 }
 
 /* ============================================================
@@ -13088,3 +13025,76 @@ h4 > i[style*="--accent-gold"] {
     .broker-comparison tbody td small { font-size: 0.78rem !important; }
     .table-wrapper .broker-comparison { min-width: 760px !important; }
 }
+
+/* ------------------------------------------------------------
+   v6.32 — Partners page absorbs the old insurance page
+   recommended-insurance.html and partners.html were two pages
+   about the same person, so the insurance page now redirects here
+   and its two useful blocks moved over. `.cross-link` also moves
+   into the shared sheet so pages under pages/ can use it — the
+   root pages keep their own inline copy, which matches.
+   ------------------------------------------------------------ */
+.free-check-banner {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    border: 1px solid #86efac;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 28px;
+    text-align: center;
+}
+.free-check-banner h3 { color: #14532d; margin: 0 0 8px; font-size: 1.15em; }
+.free-check-banner p { color: #15803d; font-size: 0.95em; margin: 0; line-height: 1.7; }
+.free-check-banner i { color: #15803d; }
+
+.partner-pending {
+    background: #fff;
+    border: 1px dashed rgba(201, 162, 39, 0.5);
+    border-radius: 14px;
+    padding: 28px;
+    color: var(--gray-700);
+    line-height: 1.75;
+}
+.partner-pending p { margin: 0 0 14px; }
+.partner-pending ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: grid;
+    gap: 8px;
+}
+.partner-pending li { position: relative; padding-right: 26px; }
+.partner-pending li::before {
+    content: '\2713';
+    font-family: system-ui, "Segoe UI Symbol", sans-serif;
+    position: absolute;
+    right: 0;
+    top: 1px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 162, 39, 0.14);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    color: var(--gold-text);
+}
+
+/* Shared cross-page pointer card */
+.cross-link {
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--accent-gold-subtle) 100%);
+    border: 1px solid var(--cream-deep);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 32px auto;
+    max-width: 1100px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.cross-link i.section-icon { font-size: 2em; color: var(--accent-gold); flex-shrink: 0; }
+.cross-link .cross-link-text h4 { color: var(--primary-blue); margin: 0 0 4px; }
+.cross-link .cross-link-text p { color: var(--gray-600); font-size: 0.9em; margin: 0; }
+.cross-link .cta-button { margin-right: auto; flex-shrink: 0; font-size: 0.9em; }
