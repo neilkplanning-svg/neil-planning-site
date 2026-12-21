@@ -1,0 +1,123 @@
+---
+title: בלוג
+permalink: /blog/
+---
+{%- comment -%}
+  Blog index. Lists every published article in _blog/, newest first,
+  with a filter by level (מתחילים / בינוני / מתקדמים).
+  The filter also reads ?level=beginner|intermediate|advanced from the URL.
+{%- endcomment -%}
+{%- assign base = "../" -%}
+{%- comment -%} Future-dated articles stay hidden until their date (their pages are not built yet). {%- endcomment -%}
+{%- assign posts = site.blog | where_exp: "post", "post.date <= site.time" | sort: "date" | reverse -%}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+{% include site-head.html base=base %}
+    <title>בלוג – מאמרים על כסף, השקעות ותכנון פיננסי למשפחות | NEIL KAPPEL</title>
+    <meta name="description" content="מאמר חדש כל שבוע: תכנון פיננסי, השקעות, משכנתאות ותקציב משפחתי, בשפה פשוטה. סננו לפי רמה: מתחילים, בינוני או מתקדמים.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="{{ '/blog/' | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEIL KAPPEL — תכנון פיננסי">
+    <meta property="og:url" content="{{ '/blog/' | absolute_url }}">
+    <meta property="og:title" content="בלוג | NEIL KAPPEL">
+    <meta property="og:description" content="מאמר חדש כל שבוע על כסף, השקעות ותכנון פיננסי למשפחות.">
+    <meta property="og:image" content="{{ '/assets/images/neil-card-photo.jpg' | absolute_url }}">
+    <meta property="og:locale" content="he_IL">
+{% include blog-styles.html %}
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+{% include site-header.html base=base active="blog" %}
+
+    <div class="tool-header">
+        <h1><i class="fas fa-pen-nib" aria-hidden="true"></i> הבלוג</h1>
+        <p>מאמר חדש כל שבוע: כסף, השקעות ותכנון פיננסי למשפחות, בשפה פשוטה</p>
+    </div>
+
+    <main id="main-content" class="tool-container" style="max-width: 1100px;">
+        <div class="blog-filters" role="group" aria-label="סינון לפי רמה">
+            <button type="button" class="filter-btn active" data-level="all" aria-pressed="true">הכל</button>
+            {%- for lvl in site.data.blog_levels %}
+            <button type="button" class="filter-btn" data-level="{{ lvl.key }}" aria-pressed="false">{{ lvl.name }}</button>
+            {%- endfor %}
+        </div>
+
+        <div id="blogAnnouncement" class="sr-only" aria-live="polite"></div>
+
+        {%- if posts.size == 0 %}
+        <p class="blog-empty">המאמר הראשון יעלה בקרוב.</p>
+        {%- else %}
+        <div class="articles-grid" id="blogGrid">
+            {%- for post in posts %}
+            {%- capture level_key %}{% include level-key.html level=post.level %}{% endcapture %}
+            <article class="article-card blog-card" data-level="{{ level_key }}">
+                <div class="blog-card-top">
+                    <span class="level-badge level-{{ level_key }}"><span class="sr-only">רמה:</span> {{ post.level | escape }}</span>
+                    <time class="blog-card-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include he-date.html date=post.date %}</time>
+                </div>
+                <h3><a href="{{ post.url | relative_url | remove_first: '/blog/' }}">{{ post.title | escape }}</a></h3>
+                <p class="article-excerpt">{{ post.summary | strip_html | escape }}</p>
+                {%- if post.tags and post.tags.size > 0 %}
+                <ul class="blog-tags" aria-label="תגיות">
+                    {%- for tag in post.tags %}
+                    <li>{{ tag | escape }}</li>
+                    {%- endfor %}
+                </ul>
+                {%- endif %}
+                <div class="article-meta">
+                    {%- assign words = post.content | strip_html | number_of_words %}
+                    <span><i class="far fa-clock" aria-hidden="true"></i> {{ words | divided_by: 180 | at_least: 1 }} דק' קריאה</span>
+                    <a href="{{ post.url | relative_url | remove_first: '/blog/' }}" class="read-more" aria-label="לקריאת המאמר: {{ post.title | escape }}">קרא עוד <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            {%- endfor %}
+        </div>
+        <p class="blog-empty" id="blogNoResults" hidden>עדיין אין מאמרים ברמה הזו. נסו רמה אחרת.</p>
+        {%- endif %}
+    </main>
+
+{% include site-footer.html base=base %}
+
+    <script>
+    (function () {
+        'use strict';
+        var buttons = document.querySelectorAll('.blog-filters .filter-btn');
+        var cards = document.querySelectorAll('#blogGrid .blog-card');
+        var empty = document.getElementById('blogNoResults');
+        var live = document.getElementById('blogAnnouncement');
+        if (!buttons.length) return;
+
+        function apply(level, updateUrl) {
+            var shown = 0;
+            cards.forEach(function (card) {
+                var match = level === 'all' || card.getAttribute('data-level') === level;
+                card.hidden = !match;
+                if (match) shown++;
+            });
+            buttons.forEach(function (b) {
+                var on = b.getAttribute('data-level') === level;
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (empty) empty.hidden = shown !== 0;
+            if (live) live.textContent = 'מוצגים ' + shown + ' מאמרים';
+            if (updateUrl && window.history && history.replaceState) {
+                var url = level === 'all' ? location.pathname : location.pathname + '?level=' + level;
+                history.replaceState(null, '', url);
+            }
+        }
+
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () { apply(b.getAttribute('data-level'), true); });
+        });
+
+        var fromUrl = new URLSearchParams(location.search).get('level');
+        var valid = Array.prototype.some.call(buttons, function (b) { return b.getAttribute('data-level') === fromUrl; });
+        if (fromUrl && valid) apply(fromUrl, false);
+    })();
+    </script>
+</body>
+</html>

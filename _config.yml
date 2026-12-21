@@ -1,0 +1,46 @@
+# ------------------------------------------------------------------
+# GitHub Pages builds this site with Jekyll ("pages build and
+# deployment"). Only files that start with front matter (---) are
+# processed; every existing .html page has none, so it is published
+# exactly as it is. Jekyll is used only for the blog (_blog/*.md).
+# ------------------------------------------------------------------
+title: NEIL KAPPEL — תכנון פיננסי
+url: https://nk-planning.co.il
+lang: he
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+# Blog articles: one Markdown file per article in _blog/.
+# Published at /blog/<slug>.html
+collections:
+  blog:
+    output: true
+    permalink: /blog/:slug.html
+
+defaults:
+  - scope:
+      path: ""
+      type: blog
+    values:
+      layout: blog-article
+
+# Articles dated in the future are not published until that date
+# (on the first site build after it). "published: false" keeps a draft
+# in the repo without publishing it.
+future: false
+
+timezone: Asia/Jerusalem
+
+# Internal files that must not be served on the public site.
+exclude:
+  - README.md
+  - CODE_REVIEW_REPORT.md
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - node_modules/

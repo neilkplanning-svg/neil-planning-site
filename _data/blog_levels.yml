@@ -1,0 +1,8 @@
+# Allowed values of "level" in an article's front matter, in display order.
+# key = CSS / filter id (English), name = the exact Hebrew value to write.
+- name: מתחילים
+  key: beginner
+- name: בינוני
+  key: intermediate
+- name: מתקדמים
+  key: advanced

@@ -4005,9 +4005,9 @@ document.head.appendChild(spinnerCSS);
 
     // Helper to get root path prefix for accessibility.html (articles/tools subfolders)
     function getStatementHref() {
-        const path = window.location.pathname.replace(/\\/g, '/');
-        if (/\/(tools|articles|card)\//i.test(path)) return '../' + STATEMENT_URL;
-        return STATEMENT_URL;
+        // Root-relative: the site is served from the domain root, so this
+        // resolves from every folder (/, /pages/, /tools/, /articles/, /blog/, /card/).
+        return '/pages/' + STATEMENT_URL;
     }
 
     function clearLeveledClass(html, prefix, max) {

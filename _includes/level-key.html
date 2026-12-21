@@ -1,0 +1,2 @@
+{%- assign _lvl = site.data.blog_levels | where: "name", include.level | first -%}
+{%- if _lvl %}{{ _lvl.key }}{% else %}unknown{% endif -%}

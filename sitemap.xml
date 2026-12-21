@@ -1,3 +1,7 @@
+---
+# Built by Jekyll (GitHub Pages): static entries below, blog entries added automatically.
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <!-- Main Page -->
@@ -165,4 +169,20 @@
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
+    <url>
+        <loc>https://nk-planning.co.il/blog/</loc>
+        {%- assign live_posts = site.blog | where_exp: "post", "post.date <= site.time" %}
+        {%- assign newest = live_posts | sort: "date" | last %}
+        <lastmod>{% if newest %}{{ newest.date | date: "%Y-%m-%d" }}{% else %}2026-12-21{% endif %}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    {%- for post in live_posts %}
+    <url>
+        <loc>{{ post.url | absolute_url }}</loc>
+        <lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    {%- endfor %}
 </urlset>
