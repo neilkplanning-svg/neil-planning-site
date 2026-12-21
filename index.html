@@ -12,12 +12,14 @@
         font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com;
         img-src 'self' data: https:;
         media-src 'self';
-        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com;
         frame-src https://calendar.google.com https://calendar.app.google;
         object-src 'none';
         base-uri 'self';
         form-action 'self' https://formspree.io;
     ">
+    <!-- Google Tag Manager + conversion events (container ID set in analytics.js) -->
+    <script src="analytics.js"></script>
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
@@ -696,6 +698,7 @@
                     <a href="pages/benefits.html">הטבות וקישורים</a>
                     <a href="recommended-invest.html">השוואת חשבונות מסחר</a>
                     <a href="pages/partners.html">שותפים</a>
+                    <a href="pages/privacy.html">מדיניות פרטיות</a>
                 </div>
                 
                 <div class="footer-tools">

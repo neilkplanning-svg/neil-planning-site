@@ -3910,6 +3910,17 @@ document.head.appendChild(spinnerCSS);
                 
                 if (response.ok) {
                     showStatus('success', 'הפנייה נשלחה בהצלחה! אחזור אליכם בהקדם.');
+                    // Conversion event for GTM / GA4 (see analytics.js).
+                    // No form field values are sent — only which form and
+                    // which contact channels were filled in.
+                    if (typeof window.nkTrack === 'function') {
+                        window.nkTrack('generate_lead', {
+                            form_id: form.id,
+                            lead_source: 'contact_form',
+                            has_email: !!email,
+                            has_phone: !!phone
+                        });
+                    }
                     form.reset();
                 } else {
                     const data = await response.json();
@@ -4459,9 +4470,9 @@ document.head.appendChild(spinnerCSS);
    Every outbound partner link carries data-partner and
    data-link-type ("personal" = referral bonus possible,
    "general" = plain informational link).
-   Clicks are reported to GA4 when gtag is present, and always
-   kept locally so click counts survive even before analytics
-   is installed. Purely additive — never blocks the navigation.
+   Clicks are reported to GA4 via GTM (analytics.js), and always
+   kept locally so click counts survive even if analytics is
+   blocked. Purely additive — never blocks the navigation.
    ============================================================ */
 (function () {
     'use strict';
@@ -4498,15 +4509,8 @@ document.head.appendChild(spinnerCSS);
         var linkType = link.getAttribute('data-link-type') || 'general';
 
         recordClick(partner, linkType);
-
-        if (typeof window.gtag === 'function') {
-            window.gtag('event', 'affiliate_click', {
-                partner: partner,
-                link_type: linkType,
-                page: window.location.pathname,
-                transport_type: 'beacon'
-            });
-        }
+        // The GA4 'affiliate_click' event is pushed to the dataLayer by
+        // analytics.js (Google Tag Manager), so it is not sent from here.
     }
 
     /* Exposed so the click log can be read from the browser console:
