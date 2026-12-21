@@ -1,0 +1,2 @@
+{%- assign _cat = site.data.article_categories | where: "name", include.category | first -%}
+{%- if _cat %}{{ _cat.key }}{% else %}other{% endif -%}

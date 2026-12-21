@@ -1,3 +1,16 @@
+---
+# Knowledge-center article (hand-written HTML). This front matter feeds the
+# articles index and sitemap; Jekyll strips it from the published page.
+layout: null
+title: "היערכות כלכלית לילד נוסף במשפחה"
+date: 2026-02-01 09:00:00 +0200
+summary: "ההיערכות הכלכלית לקראת הצטרפות ילד נוסף למשפחה: תקציב חופשת לידה, מיפוי הוצאות ובניית תיק השקעות לילד."
+category: כלכלת המשפחה
+level: מתחילים
+tags: [ילדים, חופשת לידה, תקציב משפחתי]
+date_month_only: true  # the page states only month + year
+reading_time: 3
+---
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -7,6 +20,7 @@
     <script src="../analytics.js"></script>
     <meta name="description" content="מתרחבים: ההיערכות הכלכלית לקראת הצטרפות ילד נוסף למשפחה. תקציב חופשת לידה, מיפוי הוצאות ובניית תיק השקעות לילד.">
     <title>היערכות כלכלית לילד נוסף במשפחה | NEIL KAPPEL</title>
+    <link rel="canonical" href="https://nk-planning.co.il/articles/article-new-child.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,8 +72,7 @@
             </div>
 
             <a href="../pages/resources.html">מקורות מידע</a>
-            <a href="../pages/knowledge.html">מרכז ידע</a>
-            <a href="../blog/">בלוג</a>
+            <a href="../articles/">מרכז ידע</a>
 
             <div class="dropdown">
                 <span class="dropbtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
@@ -85,7 +98,7 @@
     </div>
 
     <main id="main-content" class="tool-container" style="max-width: 800px;">
-        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026</span>
+        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026 {% include level-badge.html level=page.level %}</span>
 
         <div class="article-content">
             <p>הרחבת המשפחה היא מהרגעים המשמחים ביותר בחיים. אבל מבחינה כלכלית, הצטרפות של ילד נוסף דורשת <strong>היערכות תזרימית מחודשת</strong> – במיוחד אם מדובר במעבר משני ילדים לשלושה, שבו ההוצאות לא פשוט "גדלות קצת" אלא משתנות מהותית. התכנון המוקדם הוא ההבדל בין לחץ כלכלי מיותר לבין חוויה משפחתית רגועה.</p>
@@ -167,7 +180,7 @@
                 <a href="../tools/tool-compound.html" class="cta-button" style="background-color: var(--gray-700);"><i class="fas fa-chart-line" aria-hidden="true"></i> מחשבון ריבית דריבית</a>
             </div>
             <br>
-            <a href="../pages/knowledge.html" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
+            <a href="./" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
         </div>
     </main>
 

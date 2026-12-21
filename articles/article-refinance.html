@@ -1,3 +1,16 @@
+---
+# Knowledge-center article (hand-written HTML). This front matter feeds the
+# articles index and sitemap; Jekyll strips it from the published page.
+layout: null
+title: "האם כדאי למחזר את המשכנתא כשהפריים עולה?"
+date: 2026-02-01 09:00:00 +0200
+summary: "ניתוח הנדסי של השפעת עליית הריבית על ההחזר החודשי, ומתי נקודת האיזון שבה משתלם לשלם קנס יציאה."
+category: נדל"ן ומשכנתאות
+level: בינוני
+tags: [משכנתא, מחזור, ריבית פריים]
+date_month_only: true  # the page states only month + year
+reading_time: 3
+---
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -7,6 +20,7 @@
     <script src="../analytics.js"></script>
     <meta name="description" content="האם כדאי למחזר את המשכנתא כשהפריים עולה? ניתוח הנדסי של נקודת האיזון, קנסות יציאה והשפעת הריבית על ההחזר החודשי.">
     <title>האם כדאי למחזר את המשכנתא כשהפריים עולה? | NEIL KAPPEL</title>
+    <link rel="canonical" href="https://nk-planning.co.il/articles/article-refinance.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,8 +72,7 @@
             </div>
 
             <a href="../pages/resources.html">מקורות מידע</a>
-            <a href="../pages/knowledge.html">מרכז ידע</a>
-            <a href="../blog/">בלוג</a>
+            <a href="../articles/">מרכז ידע</a>
 
             <div class="dropdown">
                 <span class="dropbtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
@@ -85,7 +98,7 @@
     </div>
 
     <main id="main-content" class="tool-container" style="max-width: 800px;">
-        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026</span>
+        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026 {% include level-badge.html level=page.level %}</span>
 
         <div class="article-content">
             <p>כשריבית הפריים עולה, בעלי משכנתאות עם מסלולי פריים מרגישים את זה מיידית בארנק. ההחזר החודשי קופץ, והשאלה הטבעית שעולה היא: <strong>האם כדאי למחזר?</strong> התשובה, כמו ברוב הנושאים הפיננסיים, היא "תלוי" – ובמאמר הזה נבנה את המסגרת לקבלת ההחלטה.</p>
@@ -172,7 +185,7 @@
                 <a href="../tools/tool-loan.html" class="cta-button" style="background-color: var(--gray-700);"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> מחשבון הלוואה</a>
             </div>
             <br>
-            <a href="../pages/knowledge.html" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
+            <a href="./" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
         </div>
     </main>
 

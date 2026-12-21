@@ -1,2 +1,3 @@
 {%- assign _m = include.date | date: "%-m" | minus: 1 -%}
-{{- include.date | date: "%-d" }} ב{{ site.data.he.months[_m] }} {{ include.date | date: "%Y" -}}
+{%- if include.month_only %}{{ site.data.he.months[_m] }} {{ include.date | date: "%Y" -}}
+{%- else %}{{ include.date | date: "%-d" }} ב{{ site.data.he.months[_m] }} {{ include.date | date: "%Y" -}}{% endif -%}

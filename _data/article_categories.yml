@@ -1,0 +1,10 @@
+# Allowed values of "category" in an article's front matter, in display order.
+# key = filter id (English), name = the exact Hebrew value to write.
+- name: השקעות ושוק ההון
+  key: investing
+- name: נדל"ן ומשכנתאות
+  key: housing
+- name: כלכלת המשפחה
+  key: family
+- name: מאקרו כלכלה
+  key: macro

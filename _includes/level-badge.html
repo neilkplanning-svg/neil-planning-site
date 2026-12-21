@@ -1,0 +1,2 @@
+{%- capture _key %}{% include level-key.html level=include.level %}{% endcapture -%}
+<span class="level-badge level-{{ _key }}"><span class="sr-only">רמה:</span> {{ include.level | escape }}</span>

@@ -7,6 +7,11 @@ Allow: /
 # Private/internal — digital business card, not for indexing
 Disallow: /card/
 
+# Old URLs that now redirect to the knowledge center (/articles/):
+# /pages/knowledge.html, /blog/, /blog/emergency-fund.html.
+# Deliberately NOT disallowed: crawlers must be able to fetch them to see
+# the redirect and canonical, and drop them from the index.
+
 # Block bad/aggressive bots
 User-agent: SemrushBot
 Disallow: /

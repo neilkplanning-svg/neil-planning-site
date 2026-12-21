@@ -8,12 +8,11 @@
 neil-planning-site-main/
 ├── index.html           # דף הבית
 ├── about.html           # אודות ניל
-├── knowledge.html       # מרכז ידע
 ├── resources.html       # מקורות מידע
-├── blog/index.html      # אינדקס הבלוג (נבנה ע"י Jekyll)
-├── _blog/               # מאמרי הבלוג (Markdown), ראו "בלוג: פורמט מאמר"
-├── _layouts/, _includes/, _data/, _config.yml  # תבניות והגדרות Jekyll לבלוג
-├── scripts/check_blog.py # בדיקת פורמט מאמרים
+├── articles/index.html  # מרכז ידע: אינדקס כל המאמרים (נבנה ע"י Jekyll)
+├── _articles/           # מאמרים חדשים ב-Markdown, ראו "מרכז ידע: פורמט מאמר"
+├── _layouts/, _includes/, _data/, _config.yml  # תבניות והגדרות Jekyll
+├── scripts/check_articles.py # בדיקת פורמט מאמרים
 ├── style.css            # עיצוב האתר
 ├── script.js            # פונקציונליות JavaScript
 ├── sitemap.xml          # מפת אתר לגוגל
@@ -70,20 +69,30 @@ neil-planning-site-main/
 
 בדיקה מקומית: בקונסול של הדפדפן `window.dataLayer` מציג את האירועים גם לפני שהוגדר מזהה GTM.
 
-## בלוג: פורמט מאמר
+## מרכז ידע: פורמט מאמר
 
-האתר מתארח ב-**GitHub Pages**, שבונה אותו אוטומטית עם Jekyll בכל עדכון של `main`. כל דפי ה-HTML הקיימים מתפרסמים כמו שהם (אין להם front matter ולכן Jekyll לא נוגע בהם). Jekyll משמש רק לבלוג: **כל מאמר הוא קובץ Markdown אחד** בתיקייה `_blog/`, ו-GitHub Pages הופך אותו לדף HTML בעיצוב האתר. אין שלב build ידני ואין שרת נוסף.
+כל המאמרים באתר נמצאים במדור אחד, **מרכז ידע**, בכתובת `/articles/`. יש פריט תפריט אחד ("מרכז ידע") ועמוד אינדקס אחד לכל המאמרים, מהחדש לישן, עם סינון לפי רמה ולפי נושא וחיפוש חופשי. אפשר לקשר ישירות לסינון: `articles/?level=beginner&category=family&q=משכנתא`.
 
-### מה נוצר אוטומטית מכל מאמר
-- דף המאמר: `https://nk-planning.co.il/blog/<slug>.html` (תבנית: `_layouts/blog-article.html`), עם תאריך בעברית, תג רמה, זמן קריאה, תגיות, הערת "מידע כללי ולא ייעוץ השקעות" בסוף המאמר, כפתורי קביעת שיחה ווואטסאפ ונתוני SEO (Open Graph ו-Schema.org).
-- כרטיס בעמוד האינדקס `blog/` (מהחדש לישן), עם סינון לפי רמה. אפשר לקשר ישירות לסינון: `blog/?level=beginner` / `intermediate` / `advanced`.
+האתר מתארח ב-**GitHub Pages**, שבונה אותו אוטומטית עם Jekyll בכל עדכון של `main`. אין שלב build ידני.
+
+### שני סוגי מאמרים, כתובת אחת
+| סוג | איפה הקובץ | כתובת באתר |
+|---|---|---|
+| **מאמר חדש (Markdown)**: הפורמט לכל מאמר חדש | `_articles/YYYY-MM-DD-slug.md` | `/articles/article-<slug>.html` |
+| מאמר ישן שנכתב ב-HTML (11 מאמרים) | `articles/article-<name>.html` | `/articles/article-<name>.html` |
+
+שני הסוגים מופיעים יחד באינדקס וב-`sitemap.xml`. במאמרי ה-HTML הישנים יש בראש הקובץ front matter (כותרת, תאריך, תקציר, נושא, רמה, תגיות וזמן קריאה) שמזין את האינדקס. Jekyll מסיר אותו מהדף המפורסם.
+
+### מה נוצר אוטומטית ממאמר Markdown
+- דף המאמר (תבנית: `_layouts/article.html`) עם תאריך בעברית, תג רמה, נושא, זמן קריאה, תגיות, הערת "מידע כללי ולא ייעוץ השקעות" בסוף המאמר, כפתורי קביעת שיחה ווואטסאפ, canonical ונתוני SEO (Open Graph ו-Schema.org).
+- כרטיס באינדקס `/articles/`.
 - רשומה ב-`sitemap.xml`.
 
 ### שם הקובץ
-`_blog/YYYY-MM-DD-slug.md`, למשל `_blog/2026-12-28-mortgage-basics.md`. התאריך וה-slug בשם הקובץ חייבים להיות זהים לשדות `date` ו-`slug`.
+`_articles/YYYY-MM-DD-slug.md`, למשל `_articles/2026-12-28-mortgage-basics.md`, שיפורסם ב-`/articles/article-mortgage-basics.html`. התאריך וה-slug בשם הקובץ חייבים להיות זהים לשדות `date` ו-`slug`.
 
 ### הפורמט המלא
-דוגמה חיה: `_blog/2026-12-21-emergency-fund.md`.
+דוגמה חיה: `_articles/2026-12-21-emergency-fund.md`.
 
 ```markdown
 ---
@@ -91,8 +100,9 @@ title: "כותרת המאמר"
 date: 2026-12-28
 slug: mortgage-basics
 summary: "משפט או שניים שמופיעים בכרטיס באינדקס, מתחת לכותרת ובתיאור לגוגל."
-tags: [משכנתא, ריבית]
+category: נדל"ן ומשכנתאות
 level: מתחילים
+tags: [משכנתא, ריבית]
 ---
 
 פסקת פתיחה...
@@ -106,37 +116,47 @@ level: מתחילים
 |---|---|---|
 | `title` | כן | בתוך מירכאות כפולות. אם יש מירכאות בכותרת עצמה, השתמשו ב-״ (גרשיים עבריים) |
 | `date` | כן | `YYYY-MM-DD`. זה גם תאריך הפרסום |
-| `slug` | כן | אנגלית בלבד: אותיות קטנות, ספרות ומקפים (`mortgage-basics`). קובע את כתובת הדף, ולכן לא משנים אותו אחרי פרסום |
+| `slug` | כן | אנגלית בלבד: אותיות קטנות, ספרות ומקפים (`mortgage-basics`). **בלי** הקידומת `article-`, כי הכתובת מוסיפה אותה לבד. אסור שיתנגש בשם של מאמר קיים (למשל `refinance` תפוס). לא משנים אותו אחרי פרסום |
 | `summary` | כן | עד 300 תווים, בתוך מירכאות כפולות |
+| `category` | כן | בדיוק אחד מ: `השקעות ושוק ההון` / `נדל"ן ומשכנתאות` / `כלכלת המשפחה` / `מאקרו כלכלה` (מוגדר ב-`_data/article_categories.yml`) |
+| `level` | כן | בדיוק אחד מ: `מתחילים` / `בינוני` / `מתקדמים` (מוגדר ב-`_data/article_levels.yml`) |
 | `tags` | כן | רשימה בסוגריים מרובעים: `[חיסכון, משכנתא]` |
-| `level` | כן | בדיוק אחד מ: `מתחילים` / `בינוני` / `מתקדמים` (מוגדר ב-`_data/blog_levels.yml`) |
 | `published` | לא | `published: false` משאיר את המאמר כטיוטה בריפו בלי לפרסם אותו |
 | `last_modified_at` | לא | `YYYY-MM-DD` של עדכון מהותי. מתעדכן ב-sitemap וב-Schema.org |
+| `redirect_from` | לא | כתובת ישנה שצריכה להפנות למאמר (רק אם מאמר עבר כתובת) |
 
 ### כללי כתיבה לגוף המאמר
 - **לא** לכתוב כותרת `#` (H1): הכותרת מגיעה מ-`title`. מתחילים מ-`##`.
-- קישורים פנימיים יחסיים לתיקיית `blog/`: `[מחשבון התקציב](../tools/tool-budget.html)`, `[מאמר אחר בבלוג](other-slug.html)`.
+- קישורים פנימיים יחסיים לתיקיית `articles/`: `[מחשבון התקציב](../tools/tool-budget.html)`, `[מאמר אחר](article-refinance.html)`.
 - לא צריך להוסיף הערת "לא ייעוץ השקעות": התבנית מוסיפה אותה לכל מאמר.
 - גוף המאמר: לפחות 150 מילים.
 
 ### בדיקה לפני commit
 ```bash
-python3 scripts/check_blog.py                         # כל המאמרים
-python3 scripts/check_blog.py _blog/2026-12-28-x.md   # מאמר אחד
+python3 scripts/check_articles.py                              # כל המאמרים
+python3 scripts/check_articles.py _articles/2026-12-28-x.md    # מאמר אחד
 ```
-הסקריפט בודק שדות חובה, ערכי `level`, פורמט `slug` ותאריך, התאמה לשם הקובץ, slug כפול ו-H1 בגוף. בלי תלויות חיצוניות.
+הסקריפט בודק שדות חובה, ערכי `level` ו-`category`, פורמט `slug` ותאריך, התאמה לשם הקובץ, slug כפול או תפוס, ו-H1 בגוף. בלי תלויות חיצוניות.
 
 תצוגה מקדימה מקומית (לא חובה): `gem install github-pages` ואז `jekyll serve` בתיקיית הריפו.
 
 ### תהליך שבועי מומלץ
-1. טיוטה חדשה נכתבת ב-branch נפרד (לא ב-`main`), בקובץ `_blog/YYYY-MM-DD-slug.md`.
-2. `python3 scripts/check_blog.py` עובר בלי שגיאות.
+1. טיוטה חדשה נכתבת ב-branch נפרד (לא ב-`main`), בקובץ `_articles/YYYY-MM-DD-slug.md`.
+2. `python3 scripts/check_articles.py` עובר בלי שגיאות.
 3. ניל קורא ומאשר, וממזג ל-`main`. GitHub Pages מפרסם תוך דקות.
 
 **לגבי תאריך עתידי:** מאמר עם `date` עתידי לא מתפרסם ולא מופיע באינדקס. אבל GitHub Pages בונה את האתר רק כשיש push ל-`main`, ולכן מאמר כזה יעלה רק ב-push הבא שאחרי התאריך. הדרך הפשוטה: למזג ביום הפרסום עם התאריך של אותו יום.
 
+### כתובות ישנות והפניות
+כתובות שעברו מפנות לכתובת החדשה באמצעות `jekyll-redirect-from`, תוסף שנתמך ב-GitHub Pages. דף ההפניה כולל canonical, meta refresh ו-noindex:
+- `/pages/knowledge.html` ← `/articles/`
+- `/blog/` ← `/articles/`
+- `/blog/emergency-fund.html` ← `/articles/article-emergency-fund.html`
+
+ההפניות מוגדרות בשדה `redirect_from` של דף היעד. אסור לחסום את הכתובות הישנות ב-`robots.txt`, כי גוגל צריך לקרוא אותן כדי לראות את ההפניה.
+
 ### עורך בדפדפן (אופציונלי, לא מותקן)
-אם בעתיד תרצו לכתוב ולערוך מאמרים בממשק גרפי במקום לערוך קבצים, אפשר להוסיף את [Decap CMS](https://decapcms.org/). הוא עובד ישירות מול הריפו ושומר בדיוק את אותם קבצי Markdown. ההתקנה דורשת תיקיית `admin/` וקובץ הגדרות, וכן חיבור התחברות דרך GitHub (OAuth), למשל דרך שירות חיצוני קטן או Netlify.
+אם בעתיד תרצו לכתוב ולערוך מאמרים בממשק גרפי במקום לערוך קבצים, אפשר להוסיף את [Decap CMS](https://decapcms.org/). הוא עובד ישירות מול הריפו ושומר בדיוק את אותם קבצי Markdown בתיקייה `_articles/`. ההתקנה דורשת תיקיית `admin/` וקובץ הגדרות, וכן חיבור התחברות דרך GitHub (OAuth), למשל דרך שירות חיצוני קטן או Netlify.
 
 ## רישיון
 

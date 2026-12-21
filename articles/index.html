@@ -1,0 +1,196 @@
+---
+title: מרכז ידע
+permalink: /articles/
+redirect_from:
+  - /pages/knowledge.html
+  - /blog/
+---
+{%- comment -%}
+  Knowledge-center index: ONE list of every article, newest first.
+  - Markdown articles from _articles/ (site.articles). Future-dated ones
+    stay hidden until their date.
+  - Hand-written HTML articles in articles/ (site.pages that have a "level"
+    in their front matter).
+  Filters: level, category and free-text search. They can be preset from
+  the URL: ?level=beginner&category=family&q=משכנתא
+{%- endcomment -%}
+{%- assign base = "../" -%}
+{%- assign md_articles = site.articles | where_exp: "a", "a.date <= site.time" -%}
+{%- assign html_articles = site.pages | where_exp: "a", "a.level" -%}
+{%- assign all_articles = md_articles | concat: html_articles | sort: "date" | reverse -%}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+{% include site-head.html base=base %}
+    <title>מרכז ידע: מאמרים על כסף, השקעות ותכנון פיננסי למשפחות | NEIL KAPPEL</title>
+    <meta name="description" content="כל המאמרים במקום אחד: תכנון פיננסי, השקעות, משכנתאות, תקציב משפחתי ומאקרו כלכלה, בשפה פשוטה. מאמר חדש כל שבוע. סננו לפי רמה, נושא או חיפוש חופשי.">
+    <meta name="author" content="Neil Kappel">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="{{ '/articles/' | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NEIL KAPPEL — תכנון פיננסי">
+    <meta property="og:url" content="{{ '/articles/' | absolute_url }}">
+    <meta property="og:title" content="מרכז ידע | NEIL KAPPEL">
+    <meta property="og:description" content="מאמרים על כסף, השקעות ותכנון פיננסי למשפחות. מאמר חדש כל שבוע.">
+    <meta property="og:image" content="{{ '/assets/images/neil-card-photo.jpg' | absolute_url }}">
+    <meta property="og:locale" content="he_IL">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "מרכז ידע",
+        "url": "{{ '/articles/' | absolute_url }}",
+        "inLanguage": "he",
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {%- for a in all_articles %}
+                {"@type": "ListItem", "position": {{ forloop.index }}, "url": "{{ a.url | absolute_url }}", "name": {{ a.title | jsonify }}}{% unless forloop.last %},{% endunless %}
+                {%- endfor %}
+            ]
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "ראשי", "item": "https://nk-planning.co.il/"},
+            {"@type": "ListItem", "position": 2, "name": "מרכז ידע", "item": "https://nk-planning.co.il/articles/"}
+        ]
+    }
+    </script>
+{% include article-styles.html %}
+</head>
+<body>
+    <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+{% include site-header.html base=base active="articles" %}
+
+    <div class="tool-header">
+        <h1><i class="fas fa-lightbulb" aria-hidden="true"></i> מרכז ידע ותובנות פיננסיות</h1>
+        <p>מדריכים וניתוחים לניהול ההון המשפחתי. מאמר חדש כל שבוע.</p>
+    </div>
+
+    <main id="main-content" class="tool-container" style="max-width: 1100px;">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="kcSearch" placeholder="חפשו נושא, מונח או כותרת..." aria-label="חיפוש מאמרים">
+            </div>
+
+            <div class="kc-filters" role="group" aria-label="סינון לפי רמה">
+                <span class="kc-filter-label" aria-hidden="true">רמה:</span>
+                <button type="button" class="filter-btn active" data-filter="level" data-value="all" aria-pressed="true">הכל</button>
+                {%- for lvl in site.data.article_levels %}
+                <button type="button" class="filter-btn" data-filter="level" data-value="{{ lvl.key }}" aria-pressed="false">{{ lvl.name }}</button>
+                {%- endfor %}
+            </div>
+
+            <div class="kc-filters" role="group" aria-label="סינון לפי נושא">
+                <span class="kc-filter-label" aria-hidden="true">נושא:</span>
+                <button type="button" class="filter-btn active" data-filter="category" data-value="all" aria-pressed="true">הכל</button>
+                {%- for cat in site.data.article_categories %}
+                <button type="button" class="filter-btn" data-filter="category" data-value="{{ cat.key }}" aria-pressed="false">{{ cat.name }}</button>
+                {%- endfor %}
+            </div>
+        </div>
+
+        <div id="kcAnnouncement" class="sr-only" aria-live="polite"></div>
+
+        <div class="articles-grid" id="kcGrid">
+            {%- for a in all_articles %}
+            {%- capture level_key %}{% include level-key.html level=a.level %}{% endcapture %}
+            {%- capture category_key %}{% include category-key.html category=a.category %}{% endcapture %}
+            {%- assign href = a.url | remove_first: "/articles/" %}
+            {%- capture search_text %}{{ a.title }} {{ a.summary }} {{ a.category }} {{ a.tags | join: " " }}{% endcapture %}
+            {%- if a.reading_time %}{% assign minutes = a.reading_time %}{% else %}{% assign minutes = a.content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}{% endif %}
+            <article class="article-card kc-card" data-level="{{ level_key }}" data-category="{{ category_key }}" data-search="{{ search_text | strip_html | strip_newlines | escape }}">
+                <div class="kc-card-top">
+                    <span class="article-tag">{{ a.category | escape }}</span>
+                    {% include level-badge.html level=a.level %}
+                </div>
+                <h3><a href="{{ href }}">{{ a.title | escape }}</a></h3>
+                <p class="article-excerpt">{{ a.summary | strip_html | escape }}</p>
+                {%- if a.tags and a.tags.size > 0 %}
+                <ul class="kc-tags" aria-label="תגיות">
+                    {%- for tag in a.tags %}
+                    <li>{{ tag | escape }}</li>
+                    {%- endfor %}
+                </ul>
+                {%- endif %}
+                <div class="article-meta">
+                    <span><i class="far fa-clock" aria-hidden="true"></i> {{ minutes }} דק' קריאה · <time datetime="{% if a.date_month_only %}{{ a.date | date: '%Y-%m' }}{% else %}{{ a.date | date: '%Y-%m-%d' }}{% endif %}">{% include he-date.html date=a.date month_only=a.date_month_only %}</time></span>
+                    <a href="{{ href }}" class="read-more" aria-label="לקריאת המאמר: {{ a.title | escape }}">קרא עוד <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+                </div>
+            </article>
+            {%- endfor %}
+        </div>
+        <p class="kc-empty" id="kcNoResults" hidden>לא נמצאו מאמרים שמתאימים לסינון. נסו רמה, נושא או חיפוש אחר.</p>
+    </main>
+
+{% include site-footer.html base=base %}
+
+    <script>
+    (function () {
+        'use strict';
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#kcGrid .kc-card'));
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.kc-filters .filter-btn'));
+        var search = document.getElementById('kcSearch');
+        var empty = document.getElementById('kcNoResults');
+        var live = document.getElementById('kcAnnouncement');
+        var state = { level: 'all', category: 'all', q: '' };
+
+        function norm(s) { return (s || '').toLowerCase().replace(/["״׳']/g, '').trim(); }
+
+        function render(updateUrl) {
+            var q = norm(state.q), shown = 0;
+            cards.forEach(function (card) {
+                var ok = (state.level === 'all' || card.getAttribute('data-level') === state.level) &&
+                         (state.category === 'all' || card.getAttribute('data-category') === state.category) &&
+                         (!q || norm(card.getAttribute('data-search')).indexOf(q) !== -1);
+                card.hidden = !ok;
+                if (ok) shown++;
+            });
+            buttons.forEach(function (b) {
+                var on = state[b.getAttribute('data-filter')] === b.getAttribute('data-value');
+                b.classList.toggle('active', on);
+                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            empty.hidden = shown !== 0;
+            live.textContent = 'מוצגים ' + shown + ' מאמרים';
+            if (updateUrl && window.history && history.replaceState) {
+                var params = new URLSearchParams();
+                if (state.level !== 'all') params.set('level', state.level);
+                if (state.category !== 'all') params.set('category', state.category);
+                if (state.q) params.set('q', state.q);
+                var qs = params.toString();
+                history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+            }
+        }
+
+        buttons.forEach(function (b) {
+            b.addEventListener('click', function () {
+                state[b.getAttribute('data-filter')] = b.getAttribute('data-value');
+                render(true);
+            });
+        });
+        var timer;
+        search.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () { state.q = search.value.trim(); render(true); }, 200);
+        });
+
+        var params = new URLSearchParams(location.search);
+        ['level', 'category'].forEach(function (f) {
+            var v = params.get(f);
+            if (v && buttons.some(function (b) { return b.getAttribute('data-filter') === f && b.getAttribute('data-value') === v; })) state[f] = v;
+        });
+        if (params.get('q')) { state.q = params.get('q'); search.value = state.q; }
+        render(false);
+    })();
+    </script>
+</body>
+</html>

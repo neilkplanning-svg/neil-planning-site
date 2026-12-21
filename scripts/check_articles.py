@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Validate blog articles in _blog/ before committing.
+"""Validate knowledge-center Markdown articles in _articles/ before committing.
 
-Usage:  python3 scripts/check_blog.py            # check every article
-        python3 scripts/check_blog.py FILE...    # check specific files
+Usage:  python3 scripts/check_articles.py            # check every article
+        python3 scripts/check_articles.py FILE...    # check specific files
 
 Exits with status 1 and prints the problems if any article breaks the
-format documented in README.md ("בלוג: פורמט מאמר"). No dependencies.
+format documented in README.md ("מרכז ידע: פורמט מאמר"). No dependencies.
 """
 import datetime
 import pathlib
@@ -13,10 +13,12 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BLOG_DIR = ROOT / "_blog"
+ARTICLES_DIR = ROOT / "_articles"
+HTML_ARTICLES_DIR = ROOT / "articles"
 
-REQUIRED = ["title", "date", "slug", "summary", "tags", "level"]
+REQUIRED = ["title", "date", "slug", "summary", "category", "level", "tags"]
 LEVELS = ["מתחילים", "בינוני", "מתקדמים"]
+CATEGORIES = ["השקעות ושוק ההון", 'נדל"ן ומשכנתאות', "כלכלת המשפחה", "מאקרו כלכלה"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FILENAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$")
 SUMMARY_MAX = 300
@@ -68,6 +70,10 @@ def check(path, seen_slugs):
     slug = fm.get("slug", "")
     if slug and not SLUG_RE.match(slug):
         problems.append(f"slug חייב להיות באנגלית, אותיות קטנות, ספרות ומקפים בלבד (התקבל: {slug})")
+    if slug.startswith("article-"):
+        problems.append("slug לא מתחיל ב-article- (הכתובת מוסיפה אותו לבד: /articles/article-<slug>.html)")
+    if slug and (HTML_ARTICLES_DIR / f"article-{slug}.html").exists():
+        problems.append(f"slug תפוס: כבר קיים המאמר articles/article-{slug}.html. בחרו slug אחר")
     if slug in seen_slugs:
         problems.append(f"slug כפול: {slug} (גם ב-{seen_slugs[slug].name})")
     elif slug:
@@ -75,6 +81,9 @@ def check(path, seen_slugs):
 
     if fm.get("level") and fm["level"] not in LEVELS:
         problems.append(f"level חייב להיות אחד מ: {' / '.join(LEVELS)} (התקבל: {fm['level']})")
+
+    if fm.get("category") and fm["category"] not in CATEGORIES:
+        problems.append(f"category חייב להיות אחד מ: {' / '.join(CATEGORIES)} (התקבל: {fm['category']})")
 
     if "tags" in fm and not isinstance(fm["tags"], list):
         problems.append("tags חייב להיות רשימה בסוגריים מרובעים, למשל: [חיסכון, משכנתא]")
@@ -100,7 +109,7 @@ def check(path, seen_slugs):
 
 
 def main(argv):
-    files = [pathlib.Path(a) for a in argv] or sorted(BLOG_DIR.glob("*.md"))
+    files = [pathlib.Path(a) for a in argv] or sorted(ARTICLES_DIR.glob("*.md"))
     seen, failed = {}, 0
     for f in files:
         problems = check(f, seen)
@@ -110,7 +119,7 @@ def main(argv):
             print(f"      - {p}")
         failed += bool(problems)
     if not files:
-        print("לא נמצאו מאמרים ב-_blog/")
+        print("לא נמצאו מאמרים ב-_articles/")
     return 1 if failed else 0
 
 

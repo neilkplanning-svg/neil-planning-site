@@ -1,3 +1,16 @@
+---
+# Knowledge-center article (hand-written HTML). This front matter feeds the
+# articles index and sitemap; Jekyll strips it from the published page.
+layout: null
+title: "הצעד הראשון לבניית הון: שליטה בתקציב המשפחתי"
+date: 2026-02-01 09:00:00 +0200
+summary: "איך לוקחים שליטה על התקציב המשפחתי: מיפוי תזרים, חיסול חובות וקרן חירום כבסיס לכל בניית הון."
+category: כלכלת המשפחה
+level: מתחילים
+tags: [תקציב משפחתי, חובות, קרן חירום]
+date_month_only: true  # the page states only month + year
+reading_time: 3
+---
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -7,6 +20,7 @@
     <script src="../analytics.js"></script>
     <meta name="description" content="הצעד הראשון לבניית הון: איך לוקחים שליטה על התקציב המשפחתי? מיפוי תזרים, חיסול חובות וקרן חירום.">
     <title>הצעד הראשון לבניית הון: שליטה בתקציב המשפחתי | NEIL KAPPEL</title>
+    <link rel="canonical" href="https://nk-planning.co.il/articles/article-budget.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,8 +72,7 @@
             </div>
 
             <a href="../pages/resources.html">מקורות מידע</a>
-            <a href="../pages/knowledge.html">מרכז ידע</a>
-            <a href="../blog/">בלוג</a>
+            <a href="../articles/">מרכז ידע</a>
 
             <div class="dropdown">
                 <span class="dropbtn" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false">
@@ -85,7 +98,7 @@
     </div>
 
     <main id="main-content" class="tool-container" style="max-width: 800px;">
-        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026</span>
+        <span class="article-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> עודכן לאחרונה: פברואר 2026 {% include level-badge.html level=page.level %}</span>
 
         <div class="article-content">
             <p>המעבר לחיים משותפים והקמת משפחה מביאים עמם אחריות גדולה. הבסיס לביטחון כלכלי ולצמיחה עתידית אינו טמון בהכרח במשכורת עתק, אלא <strong>באחריות אישית ובניהול נכון של המשאבים הקיימים</strong>. משפחה היא עסק לכל דבר, וכדי שהעסק הזה ישגשג, נדרשת שליטה מוחלטת בתזרים המזומנים.</p>
@@ -143,7 +156,7 @@
                 <a href="../tools/tool-loan.html" class="cta-button" style="background-color: var(--gray-700);"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> מחשבון הלוואה</a>
             </div>
             <br>
-            <a href="../pages/knowledge.html" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
+            <a href="./" style="color:var(--accent-gold); font-weight:bold; text-decoration: none;"><i class="fas fa-arrow-right" aria-hidden="true"></i> חזרה למרכז הידע</a>
         </div>
     </main>
 

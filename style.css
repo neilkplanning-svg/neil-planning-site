@@ -13098,3 +13098,20 @@ h4 > i[style*="--accent-gold"] {
 .cross-link .cross-link-text h4 { color: var(--primary-blue); margin: 0 0 4px; }
 .cross-link .cross-link-text p { color: var(--gray-600); font-size: 0.9em; margin: 0; }
 .cross-link .cta-button { margin-right: auto; flex-shrink: 0; font-size: 0.9em; }
+
+/* ============================================
+   KNOWLEDGE CENTER: article level badge
+   (articles index, Markdown articles and the hand-written articles)
+   ============================================ */
+.level-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 700; line-height: 1.4;
+    border: 1px solid transparent;
+}
+.level-badge.level-beginner     { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.level-badge.level-intermediate { background: #eff6ff; color: #1e3a8a; border-color: #bfdbfe; }
+.level-badge.level-advanced     { background: #fdf4ff; color: #6b21a8; border-color: #e9d5ff; }
+.level-badge.level-unknown      { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+.level-dots { letter-spacing: 1px; }
+.article-date .level-badge { margin-right: 8px; }

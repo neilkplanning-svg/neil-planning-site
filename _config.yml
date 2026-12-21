@@ -2,7 +2,9 @@
 # GitHub Pages builds this site with Jekyll ("pages build and
 # deployment"). Only files that start with front matter (---) are
 # processed; every existing .html page has none, so it is published
-# exactly as it is. Jekyll is used only for the blog (_blog/*.md).
+# exactly as it is. Jekyll is used for the knowledge center
+# (/articles/): the article index, the Markdown articles in _articles/,
+# the sitemap and redirects from old URLs.
 # ------------------------------------------------------------------
 title: NEIL KAPPEL — תכנון פיננסי
 url: https://nk-planning.co.il
@@ -14,19 +16,25 @@ kramdown:
   hard_wrap: false
   auto_ids: true
 
-# Blog articles: one Markdown file per article in _blog/.
-# Published at /blog/<slug>.html
+# Knowledge-center articles: one Markdown file per article in _articles/.
+# Published at /articles/article-<slug>.html, the same URL pattern as the
+# older hand-written articles in articles/.
 collections:
-  blog:
+  articles:
     output: true
-    permalink: /blog/:slug.html
+    permalink: /articles/article-:slug.html
 
 defaults:
   - scope:
       path: ""
-      type: blog
+      type: articles
     values:
-      layout: blog-article
+      layout: article
+
+# Redirect pages (canonical + meta refresh + noindex) for URLs that moved,
+# declared per page with "redirect_from:". Supported by GitHub Pages.
+plugins:
+  - jekyll-redirect-from
 
 # Articles dated in the future are not published until that date
 # (on the first site build after it). "published: false" keeps a draft
@@ -44,3 +52,6 @@ exclude:
   - Gemfile.lock
   - vendor/
   - node_modules/
+
+redirect_from:
+  json: false
