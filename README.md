@@ -41,7 +41,7 @@ neil-planning-site-main/
 ## התקנה מהירה
 
 1. העלו את הקבצים לשרת
-2. עדכנו את `GTM_ID` בקובץ `analytics.js` עם מזהה הקונטיינר מ-Google Tag Manager (ראו "מדידה והמרות" למטה)
+2. מזהה הקונטיינר של Google Tag Manager (`GTM-54K4VQW6`) מוגדר ב-`GTM_ID` בקובץ `analytics.js` (ראו "מדידה והמרות" למטה)
 3. הגדירו SSL certificate
 4. הגישו sitemap ל-Google Search Console
 

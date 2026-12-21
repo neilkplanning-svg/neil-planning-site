@@ -4,8 +4,8 @@
    Content-Security-Policy meta. Keep this file dependency-free:
    some pages (e.g. /card/) do not load script.js.
 
-   ► SETUP: replace GTM_ID below with the real container ID
-     (Tag Manager → Admin → Container ID, looks like "GTM-AB12CD3").
+   ► SETUP: GTM_ID below is the site's Tag Manager container ID
+     (Tag Manager → Admin → Container ID). To switch containers, change it here.
      While it is still the placeholder, nothing is loaded from
      Google, but dataLayer events are still pushed (handy for
      testing in the browser console:  window.dataLayer ).
@@ -28,7 +28,7 @@
 (function (w, d) {
     'use strict';
 
-    var GTM_ID = 'GTM-XXXXXXX'; // ← replace with the real container ID
+    var GTM_ID = 'GTM-54K4VQW6'; // Tag Manager container (Admin → Container ID)
 
     w.dataLayer = w.dataLayer || [];
 
